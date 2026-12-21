@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEST KOTOBA JFT — BUKU IRODORI PINK, KUNING, ORANYE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Hiragino Sans','Yu Gothic',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:780px;width:100%;padding:30px;position:relative;transition:transform .2s}
+.container.shake{animation:shakeAnim .35s}
+@keyframes shakeAnim{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+h1{font-size:1.4em;color:#333;margin-bottom:6px;text-align:center}
+.subtitle{text-align:center;color:#888;font-size:.85em;margin-bottom:20px}
+.menu{text-align:center}.menu .btn{margin-top:10px}
+.menu-desc{color:#666;font-size:.95em;margin-bottom:8px;line-height:1.6}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.badge{background:#f0f2ff;color:#667eea;padding:6px 14px;border-radius:20px;font-size:.85em;font-weight:600}
+.mode-explanation{background:#f8f9ff;border-radius:12px;padding:14px 16px;margin:16px 0;text-align:left;font-size:.88em;line-height:1.65;color:#444;border-left:4px solid #667eea}
+.mode-explanation>strong{color:#667eea;display:block;margin-bottom:8px;font-size:.95em}
+.mode-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #dde1ff}
+.mode-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.mode-item small{display:block;color:#666;margin-top:3px}
+.session-box{background:#f8f9ff;border:2px dashed #667eea;border-radius:12px;padding:15px;margin:15px 0;text-align:left}
+.session-info{display:flex;align-items:center;gap:8px;font-size:.95em;color:#444;flex-wrap:wrap}
+.session-info strong{color:#667eea;font-family:monospace;font-size:1.1em;background:#e8ecff;padding:2px 8px;border-radius:6px}
+.session-btn{background:#667eea;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:.85em;margin-top:10px;width:100%;font-weight:700}
+.input-group{text-align:left;margin-bottom:15px}
+.input-group label{display:block;font-size:.9em;font-weight:600;color:#444;margin-bottom:5px}
+.input-group input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:1em;outline:none}
+.progress-bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width .3s}
+.info-row{display:flex;justify-content:space-between;align-items:center;font-size:.85em;color:#666;margin-bottom:12px;font-weight:600;gap:8px;flex-wrap:wrap}
+.timer-box{background:#fff3cd;color:#856404;padding:4px 12px;border-radius:20px;font-weight:700;font-size:.85em}
+.timer-box.warning{background:#f8d7da;color:#721c24;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* Live Peringkat Siswa (Mode Game & Battle) */
+.live-rank-box{display:none;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:14px;box-shadow:0 4px 15px rgba(15,23,42,.25)}
+.live-rank-box.show{display:block}
+.live-rank-header{display:flex;justify-content:space-between;align-items:center;font-size:.8em;color:#94a3b8;font-weight:700;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.my-rank-pill{background:linear-gradient(90deg,#f59e0b,#eab308);color:#111;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.95em}
+.live-rank-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.rank-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:5px 10px;font-size:.78em;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.rank-chip.me{background:rgba(245,158,11,.25);border-color:#f59e0b;color:#fef08a;font-weight:700}
+.rank-chip.out{opacity:.55;text-decoration:line-through}
+/* HUD Mode Game */
+.game-hud{display:none;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#ff6b6b,#feca57);color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:14px;font-weight:800;box-shadow:0 4px 15px rgba(255,107,107,.3);flex-wrap:wrap;gap:8px}
+.game-hud.show{display:flex}
+.hearts{font-size:1.15em;letter-spacing:2px}
+.combo-badge{background:rgba(0,0,0,.25);padding:4px 12px;border-radius:20px;font-size:.9em;transition:transform .2s}
+.combo-badge.pop{transform:scale(1.25);background:#222}
+.game-points{font-size:1.05em}
+/* HUD & Panel Serang + Perisai Mode Battle */
+.battle-hud{display:none;flex-direction:column;gap:10px;background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:14px 16px;border-radius:14px;margin-bottom:14px;box-shadow:0 6px 20px rgba(30,27,75,.35)}
+.battle-hud.show{display:flex}
+.battle-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.points-meter{flex:1;min-width:210px}
+.points-label{display:flex;justify-content:space-between;font-size:.85em;font-weight:700;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.points-bar-track{height:12px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;position:relative}
+.points-bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#eab308);transition:width .3s,background .3s}
+.points-bar-fill.danger-zone{background:linear-gradient(90deg,#ef4444,#f97316)}
+.battle-stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.83em;font-weight:700}
+.pill-pts{background:#f59e0b;color:#111;padding:4px 10px;border-radius:20px}
+.pill-pts.negative{background:#fee2e2;color:#991b1b}
+.pill-ammo{background:#ec4899;color:#fff;padding:4px 10px;border-radius:20px}
+.pill-shield{background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:4px 10px;border-radius:20px;display:none}
+.pill-shield.active{display:inline-block}
+.pill-freeze{background:#06b6d4;color:#06283d;padding:4px 10px;border-radius:20px;display:none}
+.pill-freeze.active{display:inline-block}
+.shield-control-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.shield-desc{font-size:.8em;color:#e0e7ff;line-height:1.45;flex:1;min-width:200px}
+.shield-btn{border:none;border-radius:8px;padding:8px 13px;font-size:.8em;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#10b981,#059669);color:#fff;box-shadow:0 3px 10px rgba(16,185,129,.35);transition:transform .12s,opacity .15s}
+.shield-btn:hover:not(:disabled){transform:scale(1.04)}
+.shield-btn:disabled{opacity:.4;cursor:not-allowed}
+.shield-banner{display:none;background:rgba(16,185,129,.22);border:1px solid #34d399;color:#a7f3d0;border-radius:10px;padding:9px 12px;font-size:.82em;line-height:1.45}
+.shield-banner.show{display:block}
+.freeze-banner{display:none;background:rgba(6,182,212,.18);border:1px solid #22d3ee;color:#a5f3fc;border-radius:10px;padding:9px 12px;font-size:.82em;line-height:1.45}
+.freeze-banner.show{display:block}
+.rivals-box{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.rivals-title{font-size:.78em;text-transform:uppercase;letter-spacing:.5px;color:#c7d2fe;margin-bottom:8px;font-weight:700}
+.rivals-list{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+.rival-item{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.22);padding:7px 10px;border-radius:8px;gap:8px;font-size:.84em;flex-wrap:wrap}
+.rival-meta{display:flex;flex-direction:column}
+.rival-sub{font-size:.75em;color:#fde68a}
+.rival-actions{display:flex;gap:6px;flex-wrap:wrap}
+.atk-btn{border:none;border-radius:7px;padding:6px 10px;font-size:.75em;font-weight:800;cursor:pointer;color:#fff;transition:transform .12s,opacity .15s}
+.atk-btn:hover:not(:disabled){transform:scale(1.05)}
+.atk-btn:disabled{opacity:.35;cursor:not-allowed}
+.atk-pts{background:linear-gradient(90deg,#ef4444,#dc2626)}
+.atk-time{background:linear-gradient(90deg,#06b6d4,#2563eb)}
+.bonus-float{position:absolute;top:25px;right:35px;color:#28a745;font-weight:900;font-size:1.25em;opacity:0;pointer-events:none;z-index:100}
+.bonus-float.animate{animation:floatUp 1s ease-out forwards}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.9)}100%{opacity:0;transform:translateY(-35px) scale(1.15)}}
+.question{font-size:1.05em;color:#222;margin-bottom:20px;line-height:1.75;min-height:60px;white-space:pre-line}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.option{padding:14px 18px;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;font-size:1em;color:#333;background:#fafafa;text-align:left;display:flex;align-items:center;gap:10px;transition:all .15s}
+.option:hover:not(.disabled){border-color:#667eea;background:#f0f2ff;transform:translateX(4px)}
+.option .label{font-weight:700;color:#667eea;min-width:22px}
+.option.correct{background:#d4edda;border-color:#28a745;color:#155724}.option.correct .label{color:#28a745}
+.option.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24}.option.wrong .label{color:#dc3545}
+.option.disabled{cursor:not-allowed}.option.selected{border-color:#667eea;background:#e8ecff}
+.feedback{padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:15px;display:none;text-align:left;line-height:1.6}
+.feedback.show{display:block}.feedback.correct{background:#d4edda;color:#155724}.feedback.wrong{background:#f8d7da;color:#721c24}
+.feedback small{display:block;margin-top:6px;font-weight:400;opacity:.85;white-space:pre-line}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:1em;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#667eea,#764ba2);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#eee;color:#333}.btn.success{background:linear-gradient(90deg,#28a745,#20c997)}.btn.danger{background:linear-gradient(90deg,#dc3545,#c82333)}
+.btn.game{background:linear-gradient(90deg,#ff6b6b,#f0932b);color:#fff;box-shadow:0 4px 15px rgba(240,147,43,.35)}
+.btn.battle{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;box-shadow:0 4px 15px rgba(139,92,246,.35)}
+.btn-row{display:flex;gap:10px}
+.result-screen{text-align:center;display:none}.result-screen.show{display:block}
+.score-big{font-size:3.5em;font-weight:800;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0}
+.result-detail{color:#666;margin-bottom:20px;font-size:1.05em;line-height:1.6}
+.live-standings-card{background:#f8f9ff;border:1px solid #dde1ff;border-radius:12px;padding:14px;margin:16px 0;text-align:left}
+.live-standings-card h3{font-size:1em;color:#333;margin-bottom:10px}
+.review-list{text-align:left;margin-top:20px;max-height:420px;overflow-y:auto}
+.review-item{padding:12px;border-bottom:1px solid #eee;font-size:.9em}
+.review-item.correct{border-left:4px solid #28a745}.review-item.wrong{border-left:4px solid #dc3545}
+.review-q{font-weight:600;margin-bottom:4px;color:#333;white-space:pre-line}.review-a{color:#666;font-size:.9em}
+.review-a .ok{color:#28a745;font-weight:700}.review-a .no{color:#dc3545;font-weight:700}
+.review-p{color:#444;margin-top:6px;font-size:.88em;background:#f8f9ff;padding:8px 10px;border-radius:6px;border-left:3px solid #667eea;white-space:pre-line}
+.lb-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9em}
+.lb-table th,.lb-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee}
+.lb-table th{background:#f0f2ff;color:#667eea;font-weight:700}
+.lb-table tr.me-row{background:#fff8e1;font-weight:700}
+.lb-empty{color:#999;text-align:center;padding:24px;font-style:italic}
+.hidden{display:none!important}
+.countdown-overlay{position:fixed;inset:0;background:rgba(20,20,40,.92);display:flex;justify-content:center;align-items:center;z-index:9999;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.countdown-overlay.show{opacity:1;pointer-events:auto}
+.countdown-number{font-size:8rem;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(102,126,234,.9),0 0 80px rgba(118,75,162,.8);line-height:1;transform:scale(.4);opacity:0;letter-spacing:4px;text-align:center}
+.countdown-number.pop{animation:countdownPop .85s cubic-bezier(.2,.9,.3,1.3) forwards}
+.countdown-number.go{font-size:4.5rem;background:linear-gradient(90deg,#ffd86b,#ff8fb1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:6px}
+@keyframes countdownPop{0%{transform:scale(.4) rotate(-8deg);opacity:0}40%{transform:scale(1.15) rotate(2deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.countdown-hint{color:#cfd4ff;font-size:.95em;letter-spacing:1px;margin-top:20px;opacity:0;animation:hintFade 1s .3s forwards;text-transform:uppercase}
+@keyframes hintFade{to{opacity:.8}}
+.lobby-header{background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.lobby-header .count-pill{background:#fff;color:#667eea;padding:4px 12px;border-radius:20px;font-size:.95em}
+.lobby-list-wrap{background:#f8f9ff;border-radius:12px;padding:12px;max-height:440px;overflow-y:auto;margin-bottom:15px;border:1px solid #e0e6ff}
+.student-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;background:#fff;border-left:4px solid #667eea;flex-wrap:wrap}
+.student-row.kicked{background:#f8d7da;border-left-color:#dc3545;opacity:.7}
+.student-row.finished{background:#d4edda;border-left-color:#28a745}
+.rank-badge{background:#eef2ff;color:#4f46e5;font-weight:800;padding:3px 9px;border-radius:8px;font-size:.82em;min-width:38px;text-align:center}
+.rank-badge.top1{background:#fef3c7;color:#b45309}
+.rank-badge.top2{background:#f1f5f9;color:#475569}
+.rank-badge.top3{background:#ffedd5;color:#c2410c}
+.points-pill-teacher{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-weight:800;padding:2px 8px;border-radius:8px;font-size:.78em;margin-left:6px}
+.points-pill-teacher.neg{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.student-info{flex:1;min-width:180px}.student-info strong{color:#333;font-size:.95em}.student-meta{font-size:.76em;color:#666;margin-top:3px;line-height:1.45}
+.progress-strip{display:flex;gap:2px;flex-wrap:wrap;margin:5px 0}
+.pcell{width:14px;height:14px;border-radius:3px;background:#e0e0e0}.pcell.correct{background:#28a745}.pcell.wrong{background:#dc3545}
+.kick-btn{background:#dc3545;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700}
+.kick-btn:disabled{background:#ccc;cursor:not-allowed}
+.restore-btn{background:#28a745;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700;animation:restorePulse 1.5s infinite}
+.allow-btn{background:#667eea;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700}
+@keyframes restorePulse{0%,100%{box-shadow:0 0 0 0 rgba(40,167,69,.5)}50%{box-shadow:0 0 0 5px rgba(40,167,69,0)}}
+.notice-box{background:#fff3cd;border-left:4px solid #ffc107;color:#856404;padding:14px 16px;border-radius:10px;font-weight:600;font-size:.92em;line-height:1.5;margin:15px 0;text-align:left}
+.btn-start-big{background:linear-gradient(90deg,#28a745,#20c997)!important;font-size:1.1em!important;padding:16px!important;animation:startPulse 2s infinite}
+@keyframes startPulse{0%,100%{box-shadow:0 6px 20px rgba(40,167,69,.35)}50%{box-shadow:0 6px 30px rgba(40,167,69,.6)}}
+.live-dot{display:inline-block;width:8px;height:8px;background:#28a745;border-radius:50%;margin-right:6px;animation:liveBlink 1.2s infinite}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.3}}
+.badge-status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7em;font-weight:700;margin-left:6px}
+.badge-status.waiting{background:#fff3cd;color:#856404}.badge-status.playing{background:#cce5ff;color:#004085}.badge-status.done{background:#d4edda;color:#155724}.badge-status.out{background:#f8d7da;color:#721c24}
+#retry-send-btn{display:none;max-width:280px;margin:0 auto 12px auto;background:linear-gradient(90deg,#ffc107,#fd7e14)!important;color:#fff!important;font-size:.92em}
+#toast-notification{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:14px 22px;border-radius:10px;z-index:10000;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.4);max-width:90%;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(max-width:500px){.container{padding:20px}.countdown-number{font-size:6rem}.countdown-number.go{font-size:2.8rem}.pcell{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<div class="container" id="main-container">
+  <div id="bonus-float" class="bonus-float">+150</div>
+  <div id="countdown-overlay" class="countdown-overlay"><div id="countdown-number" class="countdown-number"></div><div class="countdown-hint" id="countdown-hint">Bersiap…</div></div>
+  <div id="menu-screen" class="menu">
+    <h1>🇯🇵 TEST KOTOBA JFT</h1><p class="subtitle" id="menu-subtitle">0 Soal • BUKU IRODORI PINK, KUNING, ORANYE</p>
+    <div class="badge-row"><span class="badge" id="timer-badge">⏱️ Min 30s</span><span class="badge">🔀 Soal Acak</span><span class="badge">🏆 Live Ranking</span><span class="badge">⚔️🛡️ Battle &amp; Perisai</span></div>
+    <div class="session-box"><div class="session-info">🗂️ Sesi Aktif: <strong id="session-id-display">Memuat...</strong></div><p style="font-size:.8em;color:#666;margin-top:8px;">*Klik tombol di bawah untuk menyalin link sesi ini dan bagikan ke teman/siswa di sesi yang sama.</p><button class="session-btn" id="copy-session-btn">📋 Salin Link Sesi</button></div>
+    <div class="input-group"><label>Nama Siswa</label><input type="text" id="student-name" placeholder="Masukkan nama lengkap..." /></div>
+    <div class="input-group"><label>Kelas</label><input type="text" id="student-class" placeholder="Contoh: X-A / XII IPA 1" /></div>
+    <p class="menu-desc">Pilih mode di bawah ini:</p>
+    <div class="mode-explanation">
+      <strong>📖 Penjelasan Mode &amp; Kontrol Guru</strong>
+      <div class="mode-item"><strong>🎯 Mode Latihan</strong><small>Langsung mulai mandiri, feedback benar/salah langsung.</small></div>
+      <div class="mode-item"><strong>🎮 Mode Game (3 Nyawa &amp; Combo — Mulai oleh Guru)</strong><small>Masuk ruang tunggu, menunggu guru menekan MULAI. 3 Nyawa (❤️❤️❤️), timer cepat, bonus kecepatan, streak combo, dan <b>peringkat poin real-time</b>!</small></div>
+      <div class="mode-item"><strong>⚔️ Mode Serang Antar Teman + Perisai Rahasia (Mulai oleh Guru)</strong><small>Selain menyerang teman (-40 Poin), kamu bisa mengaktifkan <b>🛡️ Perisai Rahasia</b> (hanya terlihat di layarmu). Jika lawan menyerang saat perisaimu aktif, serangan otomatis <b>memantul ke penyerang</b> dan baru ketahuan saat notif gagal serang muncul &amp; poinnya berkurang!</small></div>
+      <div class="mode-item"><strong>📊 Mode Ujian (Mulai oleh Guru)</strong><small>Masuk ruang tunggu, menunggu guru menekan MULAI. Hasil di akhir.</small></div>
+    </div>
+    <button class="btn" id="start-normal-btn">🎯 Mode Latihan (Feedback Langsung)</button>
+    <button class="btn game" id="start-game-btn">🎮 Mode Game (3 Nyawa &amp; Combo • Tunggu Guru)</button>
+    <button class="btn battle" id="start-battle-btn">⚔️ Mode Serang Antar Teman + Perisai (Tunggu Guru)</button>
+    <button class="btn secondary" id="start-exam-btn">📊 Mode Ujian (Tunggu Guru)</button>
+    <button class="btn secondary" id="show-lb-btn">🏆 Lihat Leaderboard</button>
+  </div>
+  <div id="waiting-screen" class="hidden">
+    <h1 id="waiting-title">⏳ Ruang Tunggu Sesi</h1><p class="subtitle" id="waiting-subtitle">Menunggu instruksi guru untuk memulai…</p>
+    <div class="lobby-header"><span><span class="live-dot"></span>👥 SISWA SUDAH LOGIN</span><span class="count-pill" id="waiting-count">0</span></div>
+    <div class="lobby-list-wrap" id="waiting-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+    <div class="notice-box" id="waiting-notice">🔔 <b>Sesi ini akan dimulai oleh guru. Bersiaplah!</b><br><span style="font-size:.85em;font-weight:400;">Halaman ini update otomatis. Jangan tutup sampai guru menekan MULAI.</span></div>
+    <div style="text-align:center;padding:10px;background:#f8f9ff;border-radius:10px;color:#667eea;font-size:.85em;">👋 Login sebagai <strong id="waiting-name">-</strong> (<span id="waiting-class">-</span>) • Mode: <strong id="waiting-mode">-</strong></div>
+    <button class="btn secondary" style="margin-top:15px;" id="waiting-back-btn">↩️ Kembali ke Menu</button>
+  </div>
+  <div id="teacher-screen" class="hidden">
+    <h1>👨‍🏫 Panel Kontrol Guru</h1><p class="subtitle">Sesi: <strong id="teacher-session">-</strong> • Status: <strong id="teacher-status" style="color:#856404;">WAITING</strong></p>
+    <div class="lobby-header"><span><span class="live-dot"></span>👥 PANTAU SISWA &amp; PERINGKAT POIN</span><span class="count-pill" id="teacher-count">0</span></div>
+    <div class="lobby-list-wrap" id="teacher-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+    <button class="btn success btn-start-big" id="teacher-start-btn">▶️ MULAI SESI SEKARANG</button>
+    <div class="btn-row" style="margin-top:14px;"><button class="btn danger" id="teacher-end-btn">🛑 AKHIRI SESI</button><button class="btn secondary" id="teacher-reset-btn">🔄 Reset Sesi</button></div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn secondary" id="teacher-copy-link-btn">📋 Salin Link Siswa</button></div>
+  </div>
+  <div id="quiz-screen" class="hidden">
+    <!-- Bar Peringkat Real-Time untuk Siswa (Mode Game & Battle) -->
+    <div class="live-rank-box" id="live-rank-box">
+      <div class="live-rank-header">
+        <span>🏆 KLASEMEN POIN SESI REAL-TIME</span>
+        <span class="my-rank-pill" id="my-rank-pill">Posisi Kamu: #1 / 1</span>
+      </div>
+      <div class="live-rank-strip" id="live-rank-strip"></div>
+    </div>
+    <!-- HUD Mode Game -->
+    <div class="game-hud" id="game-hud">
+      <span class="hearts" id="game-lives">❤️❤️❤️</span>
+      <span class="combo-badge" id="game-combo">🔥 Combo x1</span>
+      <span class="game-points" id="game-points">⭐ 0 Poin</span>
+    </div>
+    <!-- HUD & Panel Serang + Perisai Mode Battle -->
+    <div class="battle-hud" id="battle-hud">
+      <div class="battle-top">
+        <div class="points-meter">
+          <div class="points-label">
+            <span>⭐ Poin Battle Kamu</span>
+            <span id="battle-ko-info">Batas KO: -300 Poin</span>
+          </div>
+          <div class="points-bar-track">
+            <div class="points-bar-fill" id="battle-points-fill" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="battle-stats">
+          <span class="pill-pts" id="battle-points">⭐ 0 Poin</span>
+          <span class="pill-ammo" id="battle-ammo">⚡ 0 Serangan</span>
+          <span class="pill-shield" id="battle-shield-pill">🛡️ PERISAI 0s</span>
+          <span class="pill-freeze" id="battle-freeze-pill">❄️ FREEZE 0s</span>
+        </div>
+      </div>
+      <div class="shield-control-bar">
+        <div class="shield-desc">
+          🛡️ <b>Mode Bertahan (Perisai Rahasia):</b> Aktifkan perisai selama <span id="shield-dur-label">15</span> detik (biaya: <b>1 ⚡</b> atau <b>75 ⭐</b>). Indikator perisai hanya terlihat di layarmu — lawan baru tahu setelah serangan mereka gagal &amp; poinnya berkurang!
+        </div>
+        <button class="shield-btn" id="activate-shield-btn">🛡️ Aktifkan Perisai</button>
+      </div>
+      <div class="shield-banner" id="shield-banner">
+        🛡️ <b>Perisai Bertahan Aktif (Hanya Terlihat di Layarmu)!</b> Serangan lawan akan otomatis berbalik ke penyerang dan mengurangi poin mereka tanpa terlihat sebelumnya oleh lawan.
+      </div>
+      <div class="freeze-banner" id="freeze-banner">
+        ❄️ <b>Mode Freeze / Perlindungan Aktif!</b> Kamu sedang kebal dari serangan poin/waktu lawan agar bisa fokus mengumpulkan poin terlebih dahulu.
+      </div>
+      <div class="rivals-box">
+        <div class="rivals-title">🎯 Daftar Lawan Aktif di Sesi Ini • Serang Poin: -40 Poin (KO di -300 Poin) • Biaya: 1 ⚡ atau 100 ⭐</div>
+        <div class="rivals-list" id="rivals-list"><div style="font-size:.8em;color:#c7d2fe;">Menunggu teman lain masuk Mode Battle di sesi ini...</div></div>
+      </div>
+    </div>
+    <div class="info-row"><span id="progress-text">Soal 0 / 0</span><span id="timer-display" class="timer-box">⏱️ 30s</span><span id="score-text">Benar: 0</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question" id="question-text"></div><div class="options" id="options-container"></div><div class="feedback" id="feedback"></div>
+    <button class="btn" id="next-btn" disabled>LANJUTKAN →</button>
+  </div>
+  <div id="result-screen" class="result-screen">
+    <h1 id="result-title">🎉 Selesai!</h1>
+    <div class="score-big" id="final-score">0</div>
+    <p class="result-detail" id="final-detail"></p>
+    <p id="send-status" style="color:#667eea;font-weight:600;font-size:.9em;margin-bottom:10px;"></p>
+    <button class="btn secondary" id="retry-send-btn">📤 Kirim Ulang Laporan</button>
+    <div class="live-standings-card hidden" id="result-standings-card">
+      <h3>🏆 Peringkat Sesi Real-Time (Berdasarkan Poin)</h3>
+      <div id="result-standings-list"></div>
+    </div>
+    <div class="review-list" id="review-list"></div>
+    <div class="btn-row" style="margin-top:20px;"><button class="btn" id="restart-btn">🔄 Ulangi</button><button class="btn secondary" id="back-menu-btn">🏠 Menu</button></div>
+  </div>
+  <div id="lb-screen" class="hidden"><h1>🏆 Leaderboard</h1><p class="subtitle">Top 10 skor terbaik (tersimpan di browser ini)</p><div id="lb-content"></div><div class="btn-row" style="margin-top:20px;"><button class="btn secondary" id="clear-lb-btn">🗑️ Hapus Semua</button><button class="btn" id="lb-back-btn">🏠 Menu</button></div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyMRhzfpI6fJRNe2PDoc1lUMiCiKfQrjKUby0W3tDP92O3zpJtdkOFlWHS4Dtcl4E1L/exec';
+const FIREBASE_CONFIG={apiKey:"AIzaSyDBXvQ3LExfKj9fiqIjdtGEGXZUOE5glH8",authDomain:"latihan-jft-2babd.firebaseapp.com",databaseURL:"https://latihan-jft-2babd-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"latihan-jft-2babd",storageBucket:"latihan-jft-2babd.firebasestorage.app",messagingSenderId:"764329716559",appId:"1:764329716559:web:b946f62d881ab7ab43b33a"};
+const CONFIG={
+  minTimePerQuestion:30, maxTimePerQuestion:120, timePerQuestion:0,
+  gameTimePerQuestion:15, gameMaxLives:3,
+  battleStartPoints:0, battleKoPoints:-300, battleTimePerQuestion:25,
+  battleDamagePoints:40, battleReflectDamagePoints:40,
+  battleWrongPenaltyPoints:15, battleTimeoutPenaltyPoints:20,
+  battleTimeCut:5, battleAttackPointCost:100, battleShieldPointCost:75,
+  battleShieldDurationSec:15, battleHitsBeforeFreeze:2, battleFreezeDurationSec:18,
+  shuffleQuestions:true, shuffleOptions:false, soundEnabled:true,
+  leaderboardKey:'irodori_test_kotoba_jft_lb_v4', maxLeaderboard:10
+};
+let studentName="",studentClass="",isTeacher=false,myStudentId=null,quizEnded=false,resultShown=false,lastReportPayload=null,sendingReport=false,activeListeners=[],quizControlBound=false,wasKicked=false;
+let MY_WAIT_START=0, MY_LOGIN_AT=0, MY_SEEN_STARTED_AT=0, quizStartedAt=0;
+let TEACHER_STATUS='waiting', LAST_TEACHER_STUDENTS={};
+// State Mode Game & Battle
+let gameMode=false, gameLives=3, gameStreak=0, gameMaxStreak=0, gamePoints=0;
+let battleMode=false, battlePoints=0, battleAmmo=0, battleKills=0, latestBattlePlayers={};
+let recentIncomingHits=0, freezeUntilTs=0, shieldUntilTs=0, battleStatusInterval=null;
+let latestSessionStudents={};
+
+// === HELPER WAKTU & DURASI MODE ONLINE / DIMULAI OLEH GURU ===
+function isTeacherControlledMode(){
+  return !!(examMode || gameMode || battleMode);
+}
+function formatDurationMs(ms){
+  if(typeof ms !== 'number' || isNaN(ms) || ms < 0) return '-';
+  const totalSec = Math.floor(ms / 1000);
+  const jam = Math.floor(totalSec / 3600);
+  const menit = Math.floor((totalSec % 3600) / 60);
+  const detik = totalSec % 60;
+  if(jam > 0) return `${jam} jam ${menit} menit ${detik} detik`;
+  if(menit > 0) return `${menit} menit ${detik} detik`;
+  return `${detik} detik`;
+}
+function buildCompletionTimeInfo(finishedTs, startedTs){
+  if(!isTeacherControlledMode()) return '';
+  const endTime = finishedTs || Date.now();
+  const startTime = startedTs || quizStartedAt || MY_LOGIN_AT || endTime;
+  const jamSelesai = fmtTime(endTime);
+  const durasi = formatDurationMs(endTime - startTime);
+  return `SELESAI MENGERJAKAN JAM ${jamSelesai}, WAKTU PENGERJAAN ${durasi}`;
+}
+
+// === FITUR ANTI-REFRESH (SIMPAN & LANJUTKAN PROGRES) ===
+function getStateKey(){
+  return `irodori_state_${CURRENT_SESSION}_${CURRENT_EXAM.id}`;
+}
+function saveQuizState(){
+  if(isTeacher || quizEnded || resultShown || !order || !order.length) return;
+  const state = {
+    studentName, studentClass, myStudentId,
+    examMode, gameMode, battleMode,
+    current, score, order, userAnswers,
+    quizStartedAt, MY_LOGIN_AT,
+    gameLives, gameStreak, gameMaxStreak, gamePoints,
+    battlePoints, battleAmmo, battleKills,
+    freezeUntilTs, shieldUntilTs, recentIncomingHits,
+    savedAt: Date.now()
+  };
+  try{
+    localStorage.setItem(getStateKey(), JSON.stringify(state));
+  }catch(e){}
+}
+function clearQuizState(){
+  try{
+    localStorage.removeItem(getStateKey());
+  }catch(e){}
+}
+function tryRestoreQuizState(){
+  if(isTeacher) return false;
+  try{
+    const raw = localStorage.getItem(getStateKey());
+    if(!raw) return false;
+    const s = JSON.parse(raw);
+    if(!s || !s.order || !s.order.length || s.current >= s.order.length){
+      clearQuizState();
+      return false;
+    }
+    const lanjut = confirm(
+      `🔄 Ditemukan progres sebelumnya atas nama "${s.studentName}" (${s.studentClass}) di Soal ${s.current + 1} / ${s.order.length}.\n\nKlik OK untuk melanjutkan soal, atau Cancel untuk mulai dari awal.`
+    );
+    if(!lanjut){
+      clearQuizState();
+      return false;
+    }
+    studentName = s.studentName || '';
+    studentClass = s.studentClass || '';
+    myStudentId = s.myStudentId || makeStudentId(studentName, studentClass);
+    examMode = !!s.examMode;
+    gameMode = !!s.gameMode;
+    battleMode = !!s.battleMode;
+    current = s.current || 0;
+    score = s.score || 0;
+    order = s.order;
+    userAnswers = s.userAnswers || [];
+    quizStartedAt = s.quizStartedAt || s.MY_LOGIN_AT || Date.now();
+    MY_LOGIN_AT = s.MY_LOGIN_AT || quizStartedAt;
+    answered = false;
+    gameLives = s.gameLives ?? CONFIG.gameMaxLives;
+    gameStreak = s.gameStreak || 0;
+    gameMaxStreak = s.gameMaxStreak || 0;
+    gamePoints = s.gamePoints || 0;
+    battlePoints = s.battlePoints ?? CONFIG.battleStartPoints;
+    battleAmmo = s.battleAmmo || 0;
+    battleKills = s.battleKills || 0;
+    freezeUntilTs = s.freezeUntilTs || 0;
+    shieldUntilTs = s.shieldUntilTs || 0;
+    recentIncomingHits = s.recentIncomingHits || 0;
+    quizEnded = false;
+    resultShown = false;
+
+    initAudio();
+    if(gameMode || battleMode){
+      bindSessionStudentsRankListener();
+    }
+    if(battleMode) bindBattleListeners();
+    if(examMode || gameMode || battleMode){
+      bindQuizControlListeners(false);
+    }
+    updateGameHUD(false);
+    updateBattleHUD();
+    updateLiveRankUI();
+    showScreen('quiz-screen');
+    renderQuestion();
+    showToast(`✅ Progres dipulihkan! Lanjut dari Soal ${current + 1}.`, 3500);
+    return true;
+  }catch(e){
+    clearQuizState();
+    return false;
+  }
+}
+
+firebase.initializeApp(FIREBASE_CONFIG);const db=firebase.database();
+function getSessionInfo(){const p=new URLSearchParams(window.location.search);const s=p.get('sesi');if(s)return s.replace(/[^a-zA-Z0-9_\-]/g,'');const n=new Date();return `SESI-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`;}
+let CURRENT_SESSION=getSessionInfo();
+function detectRole(){const p=new URLSearchParams(window.location.search);return p.get('guru')==='1'||p.get('role')==='guru';}
+const QUESTIONS=[
+  // Bagian 1: Soal 1–50 (Kotoba & Kanji Dasar — Irodori 2.1 & 2.2)
+  { q: "Arti dari 準備 adalah...", o: ["Perjalanan", "Persiapan", "Pertemuan", "Perbaikan"], a: 1, p: "準備 berarti persiapan, sering muncul di konteks persiapan acara atau kerja." },
+  { q: 'Terjemahan yang tepat untuk "pengalaman" adalah...', o: ["経験", "練習", "習慣", "予定"], a: 0, p: "経験 berarti pengalaman, sedangkan 練習 adalah latihan." },
+  { q: "Arti dari 予約 adalah...", o: ["Pembayaran", "Pembatalan", "Reservasi", "Pengiriman"], a: 2, p: "予約 berarti reservasi atau pemesanan tempat/jadwal." },
+  { q: 'Terjemahan yang tepat untuk "pendapat" adalah...', o: ["理由", "意見", "質問", "返事"], a: 1, p: "意見 berarti pendapat atau opini." },
+  { q: "Arti dari 説明 adalah...", o: ["Penjelasan", "Permintaan", "Perbandingan", "Pengumuman"], a: 0, p: "説明 berarti penjelasan atau keterangan." },
+  { q: 'Terjemahan yang tepat untuk "keputusan" adalah...', o: ["選択", "決定", "相談", "提案"], a: 1, p: "決定 berarti keputusan atau penetapan." },
+  { q: "Arti dari 相談 adalah...", o: ["Berdebat", "Berdiskusi/berkonsultasi", "Berjanji", "Berpamitan"], a: 1, p: "相談 berarti berdiskusi atau berkonsultasi." },
+  { q: 'Terjemahan yang tepat untuk "fasilitas" adalah...', o: ["設備", "道具", "荷物", "景色"], a: 0, p: "設備 berarti fasilitas atau perlengkapan tetap." },
+  { q: "Arti dari 連絡 adalah...", o: ["Undangan", "Kontak/kabar", "Laporan", "Kunjungan"], a: 1, p: "連絡 berarti menghubungi atau memberi kabar." },
+  { q: 'Terjemahan yang tepat untuk "peraturan" adalah...', o: ["規則", "習慣", "文化", "歴史"], a: 0, p: "規則 berarti aturan atau tata tertib." },
+  { q: "Arti dari 参加 adalah...", o: ["Keluar", "Partisipasi", "Istirahat", "Pindah"], a: 1, p: "参加 berarti ikut serta atau berpartisipasi." },
+  { q: 'Terjemahan yang tepat untuk "suasana" adalah...', o: ["雰囲気", "気候", "匂い", "音色"], a: 0, p: "雰囲気 berarti suasana atau nuansa." },
+  { q: "Arti dari 確認 adalah...", o: ["Konfirmasi", "Penolakan", "Penghitungan", "Penyimpanan"], a: 0, p: "確認 berarti memeriksa ulang atau mengonfirmasi." },
+  { q: 'Terjemahan yang tepat untuk "perubahan" adalah...', o: ["変化", "維持", "増加", "減少"], a: 0, p: "変化 berarti perubahan secara umum." },
+  { q: "Arti dari 比較 adalah...", o: ["Gabungan", "Perbandingan", "Pembagian", "Pengulangan"], a: 1, p: "比較 berarti membandingkan dua hal atau lebih." },
+  { q: 'Terjemahan yang tepat untuk "tujuan" adalah...', o: ["目的", "方法", "結果", "原因"], a: 0, p: "目的 berarti tujuan atau maksud." },
+  { q: "Arti dari 原因 adalah...", o: ["Akibat", "Penyebab", "Solusi", "Proses"], a: 1, p: "原因 berarti penyebab suatu kejadian." },
+  { q: 'Terjemahan yang tepat untuk "hasil" adalah...', o: ["結果", "計画", "準備", "努力"], a: 0, p: "結果 berarti hasil atau akibat." },
+  { q: "Arti dari 努力 adalah...", o: ["Usaha", "Keberuntungan", "Bantuan", "Kebiasaan"], a: 0, p: "努力 berarti usaha keras atau upaya." },
+  { q: 'Terjemahan yang tepat untuk "kesalahan" adalah...', o: ["成功", "失敗", "挑戦", "発見"], a: 1, p: "失敗 berarti kegagalan atau kesalahan fatal." },
+  { q: "Arti dari 発見 adalah...", o: ["Penemuan", "Kehilangan", "Penutupan", "Pembukaan"], a: 0, p: "発見 berarti menemukan sesuatu yang baru." },
+  { q: 'Terjemahan yang tepat untuk "bantuan" adalah...', o: ["協力", "競争", "反対", "批判"], a: 0, p: "協力 berarti kerja sama atau bantuan." },
+  { q: "Arti dari 安心 adalah...", o: ["Cemas", "Lega/aman", "Marah", "Bosan"], a: 1, p: "安心 berarti merasa tenang atau lega." },
+  { q: 'Terjemahan yang tepat untuk "khawatir" adalah...', o: ["不安", "満足", "期待", "感謝"], a: 0, p: "不安 berarti cemas atau khawatir." },
+  { q: "Arti dari 期待 adalah...", o: ["Harapan/ekspektasi", "Penyesalan", "Keraguan", "Kecewa"], a: 0, p: "期待 berarti menantikan atau berharap." },
+  { q: 'Terjemahan yang tepat untuk "kecewa" adalah...', o: ["残念", "感動", "嬉しい", "誇らしい"], a: 0, p: "残念 berarti disayangkan atau kecewa." },
+  { q: "Arti dari 感動 adalah...", o: ["Terharu/terkesan", "Bingung", "Lelah", "Takut"], a: 0, p: "感動 berarti sangat terharu atau terkesan." },
+  { q: 'Terjemahan yang tepat untuk "terima kasih" dalam nuansa formal/sopan adalah...', o: ["感謝", "謝罪", "挨拶", "歓迎"], a: 0, p: "感謝 berarti rasa terima kasih atau syukur." },
+  { q: "Arti dari 挨拶 adalah...", o: ["Salam/sapaan", "Perpisahan", "Pujian", "Teguran"], a: 0, p: "挨拶 berarti salam atau sapaan sosial." },
+  { q: 'Terjemahan yang tepat untuk "penyambutan" adalah...', o: ["歓迎", "見送り", "訪問", "招待"], a: 0, p: "歓迎 berarti menyambut dengan hangat." },
+  { q: "Arti dari 招待 adalah...", o: ["Undangan", "Penolakan", "Pengembalian", "Pembayaran"], a: 0, p: "招待 berarti mengundang seseorang." },
+  { q: 'Terjemahan yang tepat untuk "kunjungan" adalah...', o: ["訪問", "帰宅", "出発", "到着"], a: 0, p: "訪問 berarti mengunjungi tempat atau orang." },
+  { q: "Arti dari 到着 adalah...", o: ["Keberangkatan", "Kedatangan", "Perjalanan", "Transit"], a: 1, p: "到着 berarti tiba di tujuan." },
+  { q: 'Terjemahan yang tepat untuk "keberangkatan" adalah...', o: ["出発", "帰宅", "滞在", "案内"], a: 0, p: "出発 berarti berangkat memulai perjalanan." },
+  { q: "Arti dari 案内 adalah...", o: ["Panduan/informasi", "Tagihan", "Tiket", "Kursi"], a: 0, p: "案内 berarti memandu atau memberi informasi arah." },
+  { q: 'Terjemahan yang tepat untuk "menginap/tinggal sementara" adalah...', o: ["滞在", "引越", "通勤", "通学"], a: 0, p: "滞在 berarti tinggal sementara di suatu tempat." },
+  { q: "Arti dari 引越 adalah...", o: ["Pindah rumah", "Renovasi", "Membersihkan", "Menyewa"], a: 0, p: "引越 berarti pindah tempat tinggal." },
+  { q: 'Terjemahan yang tepat untuk "menyewa" adalah...', o: ["賃貸", "購入", "売却", "交換"], a: 0, p: "賃貸 berarti sewa-menyewa (properti/barang)." },
+  { q: "Arti dari 修理 adalah...", o: ["Perbaikan", "Pembuatan", "Penghancuran", "Pembersihan"], a: 0, p: "修理 berarti memperbaiki barang yang rusak." },
+  { q: 'Terjemahan yang tepat untuk "penghematan" adalah...', o: ["節約", "浪費", "寄付", "貯金"], a: 0, p: "節約 berarti menghemat (listrik, air, uang)." },
+  { q: "Arti dari 貯金 adalah...", o: ["Menabung", "Berhutang", "Berinvestasi", "Berbelanja"], a: 0, p: "貯金 berarti menyimpan uang di bank/tabungan." },
+  { q: 'Terjemahan yang tepat untuk "pembayaran" adalah...', o: ["支払", "受取", "請求", "割引"], a: 0, p: "支払 berarti pembayaran." },
+  { q: "Arti dari 割引 adalah...", o: ["Diskon", "Pajak", "Biaya", "Kembalian"], a: 0, p: "割引 berarti potongan harga atau diskon." },
+  { q: 'Terjemahan yang tepat untuk "biaya" adalah...', o: ["費用", "収入", "利益", "給料"], a: 0, p: "費用 berarti biaya atau pengeluaran." },
+  { q: "Arti dari 給料 adalah...", o: ["Gaji", "Bonus", "Pinjaman", "Harga"], a: 0, p: "給料 berarti upah atau gaji." },
+  { q: 'Terjemahan yang tepat untuk "pekerjaan sampingan" adalah...', o: ["副業", "本業", "残業", "休憩"], a: 0, p: "副業 berarti pekerjaan sampingan." },
+  { q: "Arti dari 残業 adalah...", o: ["Lembur", "Cuti", "Masuk pagi", "Pensiun"], a: 0, p: "残業 berarti bekerja melebihi jam kerja." },
+  { q: 'Terjemahan yang tepat untuk "libur/cuti" adalah...', o: ["休暇", "出張", "会議", "研修"], a: 0, p: "休暇 berarti cuti atau liburan." },
+  { q: "Arti dari 出張 adalah...", o: ["Dinas luar", "Rapat", "Pelatihan", "Wawancara"], a: 0, p: "出張 berarti perjalanan dinas." },
+  { q: 'Terjemahan yang tepat untuk "rapat" adalah...', o: ["会議", "発表", "面接", "見学"], a: 0, p: "会議 berarti rapat atau pertemuan resmi." },
+
+  // Bagian 2: Soal 51–100 (Ungkapan, Pola Kalimat & Konteks Kehidupan — Irodori 2.1 & 2.2)
+  { q: "Ungkapan おかげさまで paling tepat digunakan untuk...", o: ["Meminta maaf", "Menyatakan syukur atas bantuan", "Menolak ajakan", "Bertanya arah"], a: 1, p: "Digunakan untuk menjawab kabar baik atas dukungan atau bantuan orang lain." },
+  { q: "Arti ungkapan せっかくですから adalah...", o: ["Karena sudah terlanjur/mumpung ada kesempatan", "Karena terpaksa", "Meskipun mahal", "Sebelum terlambat"], a: 0, p: "Menyatakan memanfaatkan kesempatan langka yang sudah ada." },
+  { q: "Ungkapan もしよろしければ digunakan untuk...", o: ["Menawarkan sesuatu dengan sopan", "Memarahi bawahan", "Mengeluh", "Mengakhiri rapat"], a: 0, p: "Bentuk sopan untuk menawarkan bantuan atau opsi." },
+  { q: "Arti dari ちょっと待ってください adalah...", o: ["Silakan masuk", "Tolong tunggu sebentar", "Sampai jumpa", "Terima kasih banyak"], a: 1, p: "Ungkapan sehari-hari dari Irodori awal hingga lanjut untuk meminta jeda." },
+  { q: "Ungkapan お疲れ様でした diucapkan saat...", o: ["Selesai bekerja/beraktivitas", "Baru bangun tidur", "Memulai makan", "Menerima tamu"], a: 0, p: "Salam apresiasi atas kerja keras setelah kegiatan selesai." },
+  { q: "Arti dari 気をつけてください adalah...", o: ["Hati-hati ya", "Selamat datang", "Jangan lupa", "Silakan duduk"], a: 0, p: "Peringatan sopan agar berhati-hati di jalan atau saat bekerja." },
+  { q: "Ungkapan 申し訳ありません digunakan untuk...", o: ["Meminta maaf yang sangat sopan", "Mengucapkan selamat", "Meminta izin keluar", "Menyetujui usul"], a: 0, p: "Bentuk keigo/sopan tinggi untuk permintaan maaf." },
+  { q: "Arti dari なるほどですね adalah...", o: ["Begitu ya, masuk akal", "Tidak mungkin", "Maaf saya lupa", "Silakan ulangi"], a: 0, p: "Respons yang menunjukkan pemahaman atas penjelasan lawan bicara." },
+  { q: "Ungkapan それは困ります mengungkapkan...", o: ["Kesulitan/keberatan", "Kegembiraan", "Persetujuan penuh", "Rasa lapar"], a: 0, p: "Menunjukkan situasi yang merepotkan atau tidak bisa diterima." },
+  { q: "Arti dari だいじょうぶです adalah...", o: ["Tidak apa-apa/aman", "Sangat mahal", "Terlalu jauh", "Sudah habis"], a: 0, p: "Ungkapan dasar untuk menyatakan kondisi baik-baik saja atau penolakan halus." },
+  { q: "Ungkapan ぜひ一度 digunakan untuk...", o: ["Mengajak dengan antusias", "Melarang keras", "Mengeluhkan cuaca", "Meminta diskon"], a: 0, p: "Menekankan ajakan atau rekomendasi yang kuat." },
+  { q: "Arti dari まだです adalah...", o: ["Belum", "Sudah", "Selalu", "Jarang"], a: 0, p: "Jawaban singkat untuk menyatakan sesuatu belum selesai atau belum terjadi." },
+  { q: "Ungkapan そろそろ失礼します dipakai saat...", o: ["Pamit pulang/mengakhiri kunjungan", "Memulai presentasi", "Memesan makanan", "Membuka pintu"], a: 0, p: "Menandai waktu yang tepat untuk pamit secara sopan." },
+  { q: "Arti dari どういたしまして adalah...", o: ["Sama-sama", "Permisi", "Selamat malam", "Tolong bantu"], a: 0, p: "Balasan standar untuk ucapan terima kasih." },
+  { q: "Ungkapan 頑張ってください berarti...", o: ["Semangat/berusahalah", "Beristirahatlah", "Hati-hati jatuh", "Silakan bayar"], a: 0, p: "Memberi dukungan sebelum ujian, lomba, atau tugas." },
+  { q: "Arti dari よくわかりません adalah...", o: ["Saya kurang mengerti", "Saya sangat setuju", "Saya sudah tahu", "Saya lupa nama"], a: 0, p: "Menyatakan belum memahami penjelasan." },
+  { q: "Ungkapan もう一度お願いします dipakai untuk...", o: ["Meminta pengulangan", "Mengakhiri panggilan", "Menutup toko", "Mengganti menu"], a: 0, p: "Meminta lawan bicara mengulang ucapan atau tindakan." },
+  { q: "Arti dari いくらですか adalah...", o: ["Berapa harganya", "Jam berapa", "Di mana lokasinya", "Siapa namanya"], a: 0, p: "Menanyakan harga barang atau jasa." },
+  { q: "Ungkapan ちょっと高いですね berarti...", o: ["Agak mahal ya", "Sangat murah ya", "Rasanya enak ya", "Ukurannya pas ya"], a: 0, p: "Komentar halus mengenai harga yang dirasa tinggi." },
+  { q: "Arti dari どちらまでですか adalah...", o: ["Mau ke mana (sopan)", "Dari mana", "Kapan datang", "Dengan siapa"], a: 0, p: "Bentuk sopan menanyakan tujuan perjalanan." },
+  { q: "Ungkapan お先に失礼します diucapkan saat...", o: ["Pulang lebih dulu dari rekan kerja", "Datang paling awal", "Menerima gaji", "Membuka rapat"], a: 0, p: "Etika kantor/sekolah saat meninggalkan tempat lebih awal." },
+  { q: "Arti dari 楽しみにしていました adalah...", o: ["Saya sudah menantikannya", "Saya sudah melupakannya", "Saya merasa takut", "Saya terlambat"], a: 0, p: "Mengungkapkan antusiasme terhadap acara yang akan datang." },
+  { q: "Ungkapan 少し考えさせてください berarti...", o: ["Tolong beri saya waktu berpikir", "Saya langsung menolak", "Saya tidak peduli", "Saya sudah bayar"], a: 0, p: "Meminta jeda sebelum mengambil keputusan." },
+  { q: "Arti dari 賛成です adalah...", o: ["Saya setuju", "Saya menolak", "Saya ragu", "Saya marah"], a: 0, p: "Menyatakan dukungan terhadap pendapat atau rencana." },
+  { q: "Ungkapan 反対です berarti...", o: ["Saya tidak setuju/menolak", "Saya mengerti", "Saya mencoba", "Saya menunggu"], a: 0, p: "Menyatakan keberatan atau penolakan terhadap gagasan." },
+  { q: "Arti dari 慣れました adalah...", o: ["Sudah terbiasa", "Baru mulai", "Kehilangan arah", "Kehabisan waktu"], a: 0, p: "Menyatakan adaptasi terhadap lingkungan atau pekerjaan." },
+  { q: "Ungkapan 時間がかかります berarti...", o: ["Membutuhkan waktu", "Sangat cepat", "Gratis", "Mudah sekali"], a: 0, p: "Menunjukkan durasi proses yang tidak sebentar." },
+  { q: "Arti dari 間に合いません adalah...", o: ["Tidak keburu/terlambat", "Sudah sampai", "Terlalu awal", "Dibatalkan"], a: 0, p: "Menyatakan tidak sempat mencapai batas waktu." },
+  { q: "Ungkapan 気がつきました berarti...", o: ["Menyadari/memperhatikan", "Tertidur", "Kehilangan", "Menulis"], a: 0, p: "Menunjukkan kesadaran mendadak terhadap suatu hal." },
+  { q: "Arti dari 忘れました adalah...", o: ["Lupa", "Ingat", "Mencatat", "Mengirim"], a: 0, p: "Menyatakan tidak mengingat informasi atau barang." },
+  { q: "Ungkapan 役に立ちます berarti...", o: ["Bermanfaat/berguna", "Berbahaya", "Rusak", "Mahal"], a: 0, p: "Menggambarkan sesuatu yang membantu menyelesaikan masalah." },
+  { q: "Arti dari 必要です adalah...", o: ["Diperlukan/perlu", "Tidak perlu", "Dilarang", "Opsional"], a: 0, p: "Menyatakan kebutuhan akan sesuatu." },
+  { q: "Ungkapan 可能です berarti...", o: ["Memungkinkan/bisa", "Mustahil", "Berhenti", "Rahasia"], a: 0, p: "Menyatakan kelayakan atau kemungkinan pelaksanaan." },
+  { q: "Arti dari 難しいです adalah...", o: ["Sulit", "Mudah", "Singkat", "Ringan"], a: 0, p: "Menunjukkan tingkat kesulitan tinggi." },
+  { q: "Ungkapan 簡単です berarti...", o: ["Mudah/sederhana", "Rumit", "Berat", "Panjang"], a: 0, p: "Menunjukkan proses atau materi yang tidak rumit." },
+  { q: "Arti dari 危険です adalah...", o: ["Berbahaya", "Aman", "Bersih", "Nyaman"], a: 0, p: "Peringatan mengenai risiko keselamatan." },
+  { q: "Ungkapan 便利です berarti...", o: ["Praktis/nyaman dipakai", "Repot", "Sempit", "Gelap"], a: 0, p: "Menggambarkan alat, aplikasi, atau lokasi yang memudahkan." },
+  { q: "Arti dari 複雑です adalah...", o: ["Rumit/kompleks", "Jelas", "Kosong", "Lurus"], a: 0, p: "Menunjukkan struktur atau masalah yang berlapis." },
+  { q: "Ungkapan 具体的です berarti...", o: ["Konkret/spesifik", "Abstrak", "Samar", "Acak"], a: 0, p: "Meminta atau memberi contoh yang jelas." },
+  { q: "Arti dari 一般的です adalah...", o: ["Umum/lazim", "Langka", "Khusus", "Rahasia"], a: 0, p: "Menggambarkan hal yang berlaku luas." },
+  { q: "Ungkapan 特別です berarti...", o: ["Istimewa/khusus", "Biasa saja", "Murah", "Lama"], a: 0, p: "Menunjukkan keunikan atau prioritas." },
+  { q: "Arti dari 正式です adalah...", o: ["Resmi", "Santai", "Sementara", "Darurat"], a: 0, p: "Mengacu pada prosedur atau acara formal." },
+  { q: "Ungkapan 自由です berarti...", o: ["Bebas", "Terikat", "Wajib", "Terbatas"], a: 0, p: "Menunjukkan kebebasan memilih atau beraktivitas." },
+  { q: "Arti dari 義務です adalah...", o: ["Kewajiban", "Hak", "Hadiah", "Hobi"], a: 0, p: "Hal yang harus dipenuhi." },
+  { q: "Ungkapan 責任です berarti...", o: ["Tanggung jawab", "Kesempatan", "Pujian", "Keuntungan"], a: 0, p: "Kewajiban menanggung hasil suatu tindakan." },
+  { q: "Arti dari 信頼です adalah...", o: ["Kepercayaan", "Kecurigaan", "Persaingan", "Perpisahan"], a: 0, p: "Keyakinan terhadap kejujuran atau kemampuan seseorang." },
+  { q: "Ungkapan 尊重です berarti...", o: ["Penghormatan", "Pengabaian", "Ejekan", "Paksaan"], a: 0, p: "Menghargai perbedaan budaya atau pendapat." },
+  { q: "Arti dari 成長です adalah...", o: ["Pertumbuhan/perkembangan", "Kemunduran", "Kerusakan", "Kejenuhan"], a: 0, p: "Kemajuan kemampuan atau kedewasaan." },
+  { q: "Ungkapan 改善です berarti...", o: ["Perbaikan/peningkatan", "Penghapusan", "Penundaan", "Peniruan"], a: 0, p: "Memperbaiki sistem atau kondisi agar lebih baik." },
+  { q: "Arti dari 継続です adalah...", o: ["Keberlanjutan/melanjutkan", "Penghentian", "Penggantian", "Pembatalan"], a: 0, p: "Menjaga suatu aktivitas tetap berjalan." },
+
+  // Bagian 3: Soal 101–150 (Kosakata Tematik Irodori 2.1 & 2.2)
+  { q: "Arti dari 環境 adalah...", o: ["Lingkungan", "Ekonomi", "Politik", "Pendidikan"], a: 0, p: "Berkaitan dengan alam, tempat tinggal, atau iklim kerja." },
+  { q: 'Terjemahan yang tepat untuk "kesehatan" adalah...', o: ["健康", "病気", "薬局", "診察"], a: 0, p: "健康 berarti kondisi sehat fisik maupun mental." },
+  { q: "Arti dari 症状 adalah...", o: ["Gejala", "Resep", "Tagihan", "Ruang tunggu"], a: 0, p: "Tanda-tanda fisik saat sakit." },
+  { q: 'Terjemahan yang tepat untuk "pencegahan" adalah...', o: ["予防", "治療", "手術", "入院"], a: 0, p: "予防 berarti mencegah sebelum sakit." },
+  { q: "Arti dari 栄養 adalah...", o: ["Nutrisi/gizi", "Rasa", "Aroma", "Porsi"], a: 0, p: "Zat gizi dalam makanan." },
+  { q: 'Terjemahan yang tepat untuk "transportasi umum" adalah...', o: ["公共交通", "自家用車", "駐車場", "交差点"], a: 0, p: "Kereta, bus, dan moda massal." },
+  { q: "Arti dari 混雑 adalah...", o: ["Padat/macet", "Sepi", "Bersih", "Luas"], a: 0, p: "Kondisi penuh sesak di stasiun atau jalan." },
+  { q: 'Terjemahan yang tepat untuk "keselamatan lalu lintas" adalah...', o: ["交通安全", "災害対策", "防犯訓練", "ゴミ分別"], a: 0, p: "Aturan dan keamanan berkendara." },
+  { q: "Arti dari 災害 adalah...", o: ["Bencana", "Festival", "Perayaan", "Pameran"], a: 0, p: "Gempa, banjir, atau kejadian darurat alam." },
+  { q: 'Terjemahan yang tepat untuk "pemilahan sampah" adalah...', o: ["ゴミ分別", "掃除当番", "資源回収", "街路樹"], a: 0, p: "Memisahkan sampah sesuai kategori di Jepang." },
+  { q: "Arti dari 地域 adalah...", o: ["Wilayah/komunitas lokal", "Negara asing", "Lautan", "Angkasa"], a: 0, p: "Lingkungan sekitar tempat tinggal." },
+  { q: 'Terjemahan yang tepat untuk "peristiwa/kejadian" adalah...', o: ["出来事", "道具", "値段", "季節"], a: 0, p: "Insiden atau hal yang terjadi sehari-hari." },
+  { q: "Arti dari 習慣 adalah...", o: ["Kebiasaan", "Mimpi", "Rahasia", "Janji"], a: 0, p: "Pola perilaku berulang." },
+  { q: 'Terjemahan yang tepat untuk "tradisi" adalah...', o: ["伝統", "流行", "発明", "広告"], a: 0, p: "Warisan budaya yang turun-temurun." },
+  { q: "Arti dari 流行 adalah...", o: ["Tren/mode", "Sejarah", "Hukum", "Geografi"], a: 0, p: "Hal yang sedang populer saat ini." },
+  { q: 'Terjemahan yang tepat untuk "informasi" adalah...', o: ["情報", "感情", "記憶", "想像"], a: 0, p: "Data atau berita yang disampaikan." },
+  { q: "Arti dari 記事 adalah...", o: ["Artikel", "Foto", "Iklan", "Komentar"], a: 0, p: "Tulisan di koran, majalah, atau web." },
+  { q: 'Terjemahan yang tepat untuk "iklan" adalah...', o: ["広告", "契約", "領収書", "地図"], a: 0, p: "Promosi produk atau layanan." },
+  { q: "Arti dari 調査 adalah...", o: ["Survei/penyelidikan", "Hiburan", "Perjalanan", "Istirahat"], a: 0, p: "Mengumpulkan data untuk analisis." },
+  { q: 'Terjemahan yang tepat untuk "data" adalah...', o: ["資料", "挨拶", "料理", "服飾"], a: 0, p: "Materi atau dokumen pendukung." },
+  { q: "Arti dari 発表 adalah...", o: ["Presentasi/pengumuman", "Penutupan", "Penolakan", "Pembelian"], a: 0, p: "Menyampaikan hasil kerja di depan umum." },
+  { q: 'Terjemahan yang tepat untuk "wawancara" adalah...', o: ["面接", "見学", "運動", "買い物"], a: 0, p: "Sesi tanya jawab (kerja atau studi)." },
+  { q: "Arti dari 採用 adalah...", o: ["Penerimaan/perekrutan", "Pemecatan", "Pengunduran", "Penilaian"], a: 0, p: "Diterima bekerja atau masuk program." },
+  { q: 'Terjemahan yang tepat untuk "keterampilan" adalah...', o: ["技術", "運命", "気候", "値段"], a: 0, p: "Kemampuan teknis atau praktis." },
+  { q: "Arti dari 資格 adalah...", o: ["Kualifikasi/sertifikat", "Pelanggaran", "Keluhan", "Kunjungan"], a: 0, p: "Lisensi atau sertifikasi resmi." },
+  { q: 'Terjemahan yang tepat untuk "pendidikan" adalah...', o: ["教育", "観光", "農業", "医療"], a: 0, p: "Proses belajar-mengajar." },
+  { q: "Arti dari 講義 adalah...", o: ["Kuliah/ceramah", "Latihan fisik", "Ujian tulis", "Rapat tim"], a: 0, p: "Penyampaian materi akademik." },
+  { q: 'Terjemahan yang tepat untuk "penelitian" adalah...', o: ["研究", "掃除", "料理", "散歩"], a: 0, p: "Kajian ilmiah atau mendalam." },
+  { q: "Arti dari 成績 adalah...", o: ["Nilai/prestasi akademik", "Jadwal", "Absensi", "Seragam"], a: 0, p: "Hasil evaluasi belajar." },
+  { q: 'Terjemahan yang tepat untuk "kelulusan" adalah...', o: ["卒業", "入学", "転校", "休学"], a: 0, p: "Menyelesaikan jenjang pendidikan." },
+  { q: "Arti dari 進学 adalah...", o: ["Melanjutkan studi", "Berhenti sekolah", "Pindah kerja", "Liburan"], a: 0, p: "Masuk ke jenjang pendidikan berikutnya." },
+  { q: 'Terjemahan yang tepat untuk "pameran" adalah...', o: ["展示", "修理", "配送", "予約"], a: 0, p: "Menampilkan karya atau produk." },
+  { q: "Arti dari 鑑賞 adalah...", o: ["Mengapresiasi/menikmati seni", "Mengkritik", "Menjual", "Mengukur"], a: 0, p: "Menonton film, pameran, atau konser." },
+  { q: 'Terjemahan yang tepat untuk "suara/bunyi" adalah...', o: ["音声", "色彩", "形状", "温度"], a: 0, p: "Audio atau suara yang terdengar." },
+  { q: "Arti dari 映像 adalah...", o: ["Video/gambar bergerak", "Teks", "Angka", "Peta"], a: 0, p: "Visualisasi dalam media." },
+  { q: 'Terjemahan yang tepat untuk "keamanan" adalah...', o: ["安全", "危険", "混雑", "騒音"], a: 0, p: "Bebas dari bahaya." },
+  { q: "Arti dari 騒音 adalah...", o: ["Kebisingan", "Ketenangan", "Cahaya", "Angin"], a: 0, p: "Suara mengganggu di lingkungan." },
+  { q: 'Terjemahan yang tepat untuk "cuaca" adalah...', o: ["天候", "地理", "人口", "産業"], a: 0, p: "Kondisi atmosfer harian." },
+  { q: "Arti dari 季節 adalah...", o: ["Musim", "Jam", "Hari", "Tahun"], a: 0, p: "Pergantian musim sepanjang tahun." },
+  { q: 'Terjemahan yang tepat untuk "perbedaan" adalah...', o: ["違い", "共通", "同じ", "合計"], a: 0, p: "Hal yang membedakan dua objek." },
+  { q: "Arti dari 共通 adalah...", o: ["Kesamaan/umum dimiliki", "Perbedaan", "Kekurangan", "Rahasia"], a: 0, p: "Fitur atau ciri yang sama." },
+  { q: 'Terjemahan yang tepat untuk "jumlah total" adalah...', o: ["合計", "平均", "割引", "残高"], a: 0, p: "Penjumlahan seluruh item." },
+  { q: "Arti dari 平均 adalah...", o: ["Rata-rata", "Maksimum", "Minimum", "Selisih"], a: 0, p: "Nilai tengah matematis." },
+  { q: 'Terjemahan yang tepat untuk "pertambahan" adalah...', o: ["増加", "減少", "停止", "縮小"], a: 0, p: "Kenaikan jumlah atau nilai." },
+  { q: "Arti dari 減少 adalah...", o: ["Penurunan/pengurangan", "Peningkatan", "Perluasan", "Penguatan"], a: 0, p: "Penyusutan kuantitas." },
+  { q: 'Terjemahan yang tepat untuk "keuntungan" adalah...', o: ["利益", "損失", "借金", "税金"], a: 0, p: "Selisih positif pendapatan atas biaya." },
+  { q: "Arti dari 損失 adalah...", o: ["Kerugian", "Keuntungan", "Modal", "Bonus"], a: 0, p: "Dampak negatif finansial." },
+  { q: 'Terjemahan yang tepat untuk "perjanjian" adalah...', o: ["約束", "冗談", "疑問", "迷い"], a: 0, p: "Komitmen yang disepakati bersama." },
+  { q: "Arti dari 許可 adalah...", o: ["Izin/persetujuan", "Larangan", "Peringatan", "Penundaan"], a: 0, p: "Otorisasi melakukan sesuatu." },
+  { q: 'Terjemahan yang tepat untuk "larangan" adalah...', o: ["禁止", "推奨", "案内", "歓迎"], a: 0, p: "Hal yang tidak diperbolehkan." },
+
+  // Bagian 4: Soal 151–200 (Kanji Terapan, Kolokasi & Pemahaman Konteks — Irodori 2.1 & 2.2)
+  { q: "Arti dari 準備する adalah...", o: ["Mempersiapkan", "Membatalkan", "Mengirim", "Menghapus"], a: 0, p: "Bentuk kata kerja dari 準備." },
+  { q: 'Terjemahan yang tepat untuk "menghubungi" adalah...', o: ["連絡する", "見学する", "散歩する", "休憩する"], a: 0, p: "Menghubungi lewat telepon, pesan, atau surat." },
+  { q: "Arti dari 説明する adalah...", o: ["Menjelaskan", "Meminjam", "Membeli", "Mengunci"], a: 0, p: "Memberi uraian atau keterangan." },
+  { q: 'Terjemahan yang tepat untuk "membandingkan" adalah...', o: ["比較する", "収集する", "保存する", "廃棄する"], a: 0, p: "Menilai persamaan dan perbedaan." },
+  { q: "Arti dari 参加する adalah...", o: ["Ikut serta", "Mengundurkan diri", "Mengawasi", "Menilai"], a: 0, p: "Terlibat dalam kegiatan." },
+  { q: 'Terjemahan yang tepat untuk "mengonfirmasi" adalah...', o: ["確認する", "想像する", "諦める", "怒る"], a: 0, p: "Memastikan kebenaran informasi." },
+  { q: "Arti dari 協力する adalah...", o: ["Bekerja sama", "Bersaing", "Mengelak", "Menunda"], a: 0, p: "Saling membantu mencapai tujuan." },
+  { q: 'Terjemahan yang tepat untuk "memperbaiki" adalah...', o: ["改善する", "壊す", "隠す", "忘れる"], a: 0, p: "Meningkatkan kualitas atau sistem." },
+  { q: "Arti dari 継続する adalah...", o: ["Melanjutkan/mempertahankan", "Menghentikan", "Mengulang", "Memotong"], a: 0, p: "Menjaga konsistensi." },
+  { q: 'Terjemahan yang tepat untuk "menghemat" adalah...', o: ["節約する", "浪費する", "請求する", "交換する"], a: 0, p: "Menggunakan sumber daya secara efisien." },
+  { q: "Arti dari 訪問する adalah...", o: ["Mengunjungi", "Meninggalkan", "Menutup", "Menjual"], a: 0, p: "Datang ke tempat seseorang/instansi." },
+  { q: 'Terjemahan yang tepat untuk "mengundang" adalah...', o: ["招待する", "断る", "調べる", "並べる"], a: 0, p: "Meminta seseorang hadir di acara." },
+  { q: "Arti dari 到着する adalah...", o: ["Tiba", "Berangkat", "Tersesat", "Menunggu"], a: 0, p: "Sampai di lokasi tujuan." },
+  { q: 'Terjemahan yang tepat untuk "berangkat" adalah...', o: ["出発する", "帰宅する", "宿泊する", "乗り換える"], a: 0, p: "Mulai bergerak meninggalkan titik awal." },
+  { q: "Arti dari 相談する adalah...", o: ["Berkonsultasi/berdiskusi", "Memerintah", "Mengabaikan", "Menyalin"], a: 0, p: "Bertukar pikiran mencari solusi." },
+  { q: 'Terjemahan yang tepat untuk "memutuskan" adalah...', o: ["決定する", "迷う", "推測する", "質問する"], a: 0, p: "Menetapkan pilihan akhir." },
+  { q: "Arti dari 提案する adalah...", o: ["Mengusulkan", "Menolak", "Menyita", "Mengukur"], a: 0, p: "Mengajukan ide atau rencana." },
+  { q: 'Terjemahan yang tepat untuk "menemukan" adalah...', o: ["発見する", "失う", "隠す", "捨てる"], a: 0, p: "Mendapati fakta atau benda baru." },
+  { q: "Arti dari 失敗する adalah...", o: ["Gagal", "Berhasil", "Menang", "Selesai"], a: 0, p: "Tidak mencapai hasil yang diharapkan." },
+  { q: 'Terjemahan yang tepat untuk "berusaha" adalah...', o: ["努力する", "怠ける", "逃げる", "眠る"], a: 0, p: "Mengerahkan tenaga dan waktu." },
+  { q: "Arti dari 安心する adalah...", o: ["Merasa lega/tenang", "Merasa cemas", "Merasa marah", "Merasa malu"], a: 0, p: "Hilangnya kekhawatiran." },
+  { q: 'Terjemahan yang tepat untuk "menantikan" adalah...', o: ["期待する", "後悔する", "疑う", "諦める"], a: 0, p: "Berharap pada hasil atau acara." },
+  { q: "Arti dari 感動する adalah...", o: ["Terharu/terkesan", "Bosan", "Kesal", "Bingung"], a: 0, p: "Respon emosional positif yang kuat." },
+  { q: 'Terjemahan yang tepat untuk "menyesal" adalah...', o: ["後悔する", "喜ぶ", "祝う", "感謝する"], a: 0, p: "Menyesali keputusan di masa lalu." },
+  { q: "Arti dari 満足する adalah...", o: ["Merasa puas", "Merasa kurang", "Merasa lelah", "Merasa dingin"], a: 0, p: "Terpenuhinya kebutuhan atau harapan." },
+  { q: 'Terjemahan yang tepat untuk "meneliti" adalah...', o: ["研究する", "掃除する", "料理する", "運転する"], a: 0, p: "Melakukan riset sistematis." },
+  { q: "Arti dari 発表する adalah...", o: ["Mempresentasikan/mengumumkan", "Menyembunyikan", "Menghapus", "Membeli"], a: 0, p: "Menyampaikan informasi di depan audiens." },
+  { q: 'Terjemahan yang tepat untuk "memilih" adalah...', o: ["選択する", "混ぜる", "壊す", "借りる"], a: 0, p: "Menentukan opsi dari beberapa pilihan." },
+  { q: "Arti dari 変更する adalah...", o: ["Mengubah/memodifikasi", "Mempertahankan", "Menyalin", "Menutup"], a: 0, p: "Mengganti jadwal, aturan, atau data." },
+  { q: 'Terjemahan yang tepat untuk "memelihara/menjaga" adalah...', o: ["維持する", "破壊する", "放棄する", "浪費する"], a: 0, p: "Menjaga kondisi agar tetap stabil." },
+  { q: "Arti dari 増加する adalah...", o: ["Meningkat/bertambah", "Menurun", "Menghilang", "Terhenti"], a: 0, p: "Kenaikan jumlah atau ukuran." },
+  { q: 'Terjemahan yang tepat untuk "mengurangi" adalah...', o: ["減らす", "増やす", "集める", "広げる"], a: 0, p: "Menurunkan kuantitas." },
+  { q: "Arti dari 予約する adalah...", o: ["Memesan/mereservasi", "Membatalkan", "Mengantar", "Menagih"], a: 0, p: "Mengamankan slot waktu atau kursi." },
+  { q: 'Terjemahan yang tepat untuk "membayar" adalah...', o: ["支払う", "受け取る", "貸す", "拾う"], a: 0, p: "Melunasi tagihan atau pembelian." },
+  { q: "Arti dari 修理する adalah...", o: ["Memperbaiki", "Merakit", "Membongkar", "Mencuci"], a: 0, p: "Mengembalikan fungsi barang." },
+  { q: 'Terjemahan yang tepat untuk "pindah rumah" adalah...', o: ["引越する", "通勤する", "旅行する", "帰国する"], a: 0, p: "Relokasi tempat tinggal." },
+  { q: "Arti dari 参加費 adalah...", o: ["Biaya pendaftaran/partisipasi", "Hadiah lomba", "Jadwal acara", "Lokasi kegiatan"], a: 0, p: "Biaya untuk ikut suatu program." },
+  { q: 'Terjemahan yang tepat untuk "注意事項" adalah...', o: ["Hal-hal yang perlu diperhatikan", "Daftar hadir", "Kesimpulan", "Kata pengantar"], a: 0, p: "Catatan peringatan atau aturan penting." },
+  { q: "Arti dari 連絡先 adalah...", o: ["Informasi kontak", "Alamat email saja", "Nomor antrean", "Kode pos"], a: 0, p: "Nomor telepon, alamat, atau akun komunikasi." },
+  { q: 'Terjemahan yang tepat untuk "予定表" adalah...', o: ["Jadwal/agenda", "Daftar harga", "Buku tamu", "Peta jalan"], a: 0, p: "Tabel rencana kegiatan." },
+  { q: "Arti dari 説明書 adalah...", o: ["Buku panduan/manual", "Kuitansi", "Surat izin", "Menu makanan"], a: 0, p: "Petunjuk penggunaan produk atau alat." },
+  { q: 'Terjemahan yang tepat untuk "報告書" adalah...', o: ["Laporan", "Undangan", "Poster", "Formulir"], a: 0, p: "Dokumen hasil kegiatan atau evaluasi." },
+  { q: "Arti dari 申込書 adalah...", o: ["Formulir pendaftaran", "Surat jalan", "Kartu nama", "Nota kredit"], a: 0, p: "Lembar isian untuk mendaftar." },
+  { q: 'Terjemahan yang tepat untuk "領収書" adalah...', o: ["Kuitansi/bukti bayar", "Brosur", "Kalender", "Tiket masuk"], a: 0, p: "Bukti transaksi yang sudah lunas." },
+  { q: "Arti dari 意見交換 adalah...", o: ["Tukar pendapat", "Pemungutan suara", "Pembagian tugas", "Penutupan acara"], a: 0, p: "Diskusi dua arah antarpeserta." },
+  { q: 'Terjemahan yang tepat untuk "文化交流" adalah...', o: ["Pertukaran budaya", "Perdagangan bebas", "Kerja bakti", "Ujian akhir"], a: 0, p: "Interaksi lintas budaya." },
+  { q: "Arti dari 国際協力 adalah...", o: ["Kerja sama internasional", "Persaingan domestik", "Kebijakan lokal", "Hiburan rakyat"], a: 0, p: "Kolaborasi antarnegara." },
+  { q: 'Terjemahan yang tepat untuk "生活習慣" adalah...', o: ["Kebiasaan hidup sehari-hari", "Peraturan lalu lintas", "Sistem pendidikan", "Jam kerja"], a: 0, p: "Rutinitas makan, tidur, dan aktivitas harian." },
+  { q: "Arti dari 社会問題 adalah...", o: ["Masalah sosial", "Acara keluarga", "Festival kota", "Sejarah kuno"], a: 0, p: "Isu yang memengaruhi masyarakat luas." },
+  { q: 'Terjemahan yang tepat untuk "将来設計" adalah...', o: ["Rencana masa depan", "Catatan pengeluaran", "Arsip lama", "Laporan cuaca"], a: 0, p: "Perancangan karier atau kehidupan ke depan." }
+];
+const EXAM_CONFIG={idManual:'TEST-KOTOBA-JFT',namaManual:'TEST KOTOBA JFT'};
+function generateExamFingerprint(){const s=JSON.stringify(QUESTIONS.map(q=>({q:q.q,o:q.o,a:q.a})));let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h;}return 'UJIAN-'+Math.abs(h).toString(36).toUpperCase();}
+function getExamInfo(){const p=new URLSearchParams(window.location.search);const u=p.get('ujian'),n=p.get('nama');if(u)return{id:u.replace(/[^a-zA-Z0-9_\-]/g,''),nama:n||u,auto:false};if(EXAM_CONFIG.idManual)return{id:EXAM_CONFIG.idManual,nama:EXAM_CONFIG.namaManual||EXAM_CONFIG.idManual,auto:false};const f=generateExamFingerprint();return{id:f,nama:`Ujian ${f.replace('UJIAN-','')}`,auto:true};}
+let CURRENT_EXAM=getExamInfo();
+function getSelectedModeLabel(){ if(battleMode)return 'Mode Serang Antar Teman + Perisai'; if(gameMode)return 'Mode Game (3 Nyawa & Combo)'; if(examMode)return 'Mode Ujian'; return 'Mode Latihan'; }
+function getSelectedModeKey(){ if(battleMode)return 'battle'; if(gameMode)return 'game'; if(examMode)return 'exam'; return 'latihan'; }
+function updateSessionUI(){document.getElementById('session-id-display').textContent=CURRENT_SESSION;const b=document.querySelector('.session-box');if(b&&!document.getElementById('exam-info-display')){const d=document.createElement('div');d.id='exam-info-display';d.style.cssText='margin-top:10px;padding-top:10px;border-top:1px dashed #dde1ff;font-size:.85em;color:#555;';d.innerHTML=`📝 Materi: <strong style="color:#667eea;">${CURRENT_EXAM.nama}</strong> • BUKU IRODORI PINK, KUNING, ORANYE<br><span style="font-size:.9em;color:#888;">ID: <code>${CURRENT_EXAM.id}</code></span>`;b.appendChild(d);}}
+function copySessionLink(){const u=new URL(window.location.href);u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(()=>alert('✅ Link Berhasil Disalin!\n\nBagikan link ini ke teman/siswa agar masuk di sesi yang sama:\n'+l)).catch(()=>prompt('Salin link ini:',l));}else prompt('Salin link ini:',l);}
+function makeStudentId(n,c){return (n+'__'+c).toLowerCase().replace(/[.$#\[\]\/\s]+/g,'_').replace(/[^a-z0-9_]/g,'');}
+function sessionRef(p){return db.ref(`sessions/${CURRENT_SESSION}/${p}`);}
+async function fbRegister(n,c,modeText,modeKey){
+  myStudentId=makeStudentId(n,c); MY_LOGIN_AT=Date.now();MY_WAIT_START=MY_LOGIN_AT;wasKicked=false;
+  try{await sessionRef(`kicked/${myStudentId}`).remove();}catch(e){}
+  await sessionRef(`students/${myStudentId}`).update({
+    nama:n, kelas:c, mode:modeText||'Mode Ujian', modeKey:modeKey||'exam',
+    points:0, lives:modeKey==='game'?CONFIG.gameMaxLives:null, streak:0, alive:true,
+    shieldActive:false, shieldUntil:0, frozen:false, loginAt:MY_LOGIN_AT,
+    startedAt:null, finishedAt:null, durationMs:null, durationText:'',
+    finished:false, kicked:false, score:0, total:QUESTIONS.length, answers:{},
+    restoredAt:null, kickedAt:null, allowRejoin:null, rejoinAt:null, note:''
+  });
+  return myStudentId;
+}
+async function fbRemoveStudent(id){try{await sessionRef(`students/${id}`).remove();}catch(e){}}
+async function fbUpdateAnswer(qIdx,ok,extraFields={}){
+  if(!myStudentId)return;
+  try{
+    await sessionRef(`students/${myStudentId}/answers/${qIdx}`).set(ok?1:0);
+    if(Object.keys(extraFields).length){ await sessionRef(`students/${myStudentId}`).update(extraFields); }
+  }catch(e){}
+}
+async function fbUpdateStudentProgress(extraFields={}){ if(!myStudentId)return; try{ await sessionRef(`students/${myStudentId}`).update(extraFields); }catch(e){} }
+async function fbMarkFinished(s,t,note,extraFields={}){
+  if(!myStudentId)return;
+  const finishedTs = extraFields.finishedAt || Date.now();
+  const startTs = quizStartedAt || MY_LOGIN_AT || finishedTs;
+  const durMs = Math.max(0, finishedTs - startTs);
+  const durText = formatDurationMs(durMs);
+  try{
+    await sessionRef(`students/${myStudentId}`).update({
+      finished:true, score:s, total:t,
+      startedAt:startTs, finishedAt:finishedTs,
+      durationMs:durMs, durationText:durText,
+      note:note||'', ...extraFields
+    });
+  }catch(e){}
+}
+function cleanupListeners(){
+  activeListeners.forEach(f=>{try{f();}catch(e){}});
+  activeListeners=[]; quizControlBound=false;
+  if(battleStatusInterval){clearInterval(battleStatusInterval);battleStatusInterval=null;}
+}
+const LABELS=['A','B','C','D'];let current=0,score=0,answered=false;
+let order=[],userAnswers=[],examMode=false;
+let timerInterval=null,timeLeft=0,totalQuestionTime=0;
+let currentQ=null;
+function getQuestionTime(q){
+  if(battleMode)return CONFIG.battleTimePerQuestion;
+  if(gameMode){ const len=(q.q||'').length; return len>120?CONFIG.gameTimePerQuestion+10:CONFIG.gameTimePerQuestion; }
+  if(q.t&&q.t>0)return Math.max(CONFIG.minTimePerQuestion,q.t);
+  if(CONFIG.timePerQuestion>0)return CONFIG.timePerQuestion;
+  const l=(q.q||'').length+(q.o||[]).reduce((s,o)=>s+(o||'').length,0);
+  return Math.min(CONFIG.minTimePerQuestion+Math.max(0,Math.ceil((l-80)/20)),CONFIG.maxTimePerQuestion);
+}
+let audioCtx=null;function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){audioCtx=null;}}}
+function playTone(f,d,ty='sine',v=.15){
+  if(!CONFIG.soundEnabled||!audioCtx)return;
+  const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+  o.type=ty;o.frequency.value=f;
+  g.gain.setValueAtTime(v,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);
+}
+function soundCorrect(){initAudio();playTone(660,.12);setTimeout(()=>playTone(880,.18),110);}
+function soundCombo(st){initAudio();const base=600+(Math.min(st,6)*80);playTone(base,.1);setTimeout(()=>playTone(base*1.25,.15),90);}
+function soundAttack(){initAudio();playTone(440,.08,'square',.14);setTimeout(()=>playTone(880,.14,'sawtooth',.16),70);}
+function soundShieldUp(){initAudio();playTone(523,.1,'triangle',.16);setTimeout(()=>playTone(659,.1,'triangle',.16),90);setTimeout(()=>playTone(784,.16,'triangle',.18),180);}
+function soundReflect(){initAudio();playTone(880,.1,'square',.17);setTimeout(()=>playTone(1174,.16,'triangle',.18),90);}
+function soundHit(){initAudio();playTone(180,.22,'sawtooth',.18);setTimeout(()=>playTone(120,.25,'sawtooth',.18),120);}
+function soundFreeze(){initAudio();playTone(520,.12,'triangle',.16);setTimeout(()=>playTone(780,.18,'triangle',.16),110);}
+function soundWrong(){initAudio();playTone(220,.25,'sawtooth',.12);}
+function soundGameOver(){initAudio();playTone(300,.18,'sawtooth',.15);setTimeout(()=>playTone(240,.18,'sawtooth',.15),180);setTimeout(()=>playTone(180,.35,'sawtooth',.15),360);}
+function soundTick(){if(!CONFIG.soundEnabled||!audioCtx)return;playTone(1000,.05,'square',.05);}
+function soundCountdownBeep(){initAudio();playTone(520,.15,'sine',.18);}
+function soundCountdownGo(){initAudio();playTone(660,.1);setTimeout(()=>playTone(880,.12),90);setTimeout(()=>playTone(1100,.2),180);}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function showScreen(id){['menu-screen','quiz-screen','result-screen','lb-screen','waiting-screen','teacher-screen'].forEach(s=>{const el=document.getElementById(s);if(el){el.classList.add('hidden');el.classList.remove('show');}});const t=document.getElementById(id);if(t){t.classList.remove('hidden');if(id==='result-screen')t.classList.add('show');}}
+function fmtTime(ts){if(!ts)return '-';const d=new Date(ts);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(m,dur=4000){let t=document.getElementById('toast-notification');if(!t){t=document.createElement('div');t.id='toast-notification';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.opacity='0';},dur);}
+function isFrozenNow(){return Date.now() < freezeUntilTs;}
+function getRemainingFreezeSec(){return Math.max(0, Math.ceil((freezeUntilTs - Date.now()) / 1000));}
+function isShieldActiveNow(){return Date.now() < shieldUntilTs;}
+function getRemainingShieldSec(){return Math.max(0, Math.ceil((shieldUntilTs - Date.now()) / 1000));}
+function getSortedPointStandings(studentsObj, filterModeKey=null){
+  const list=Object.entries(studentsObj||{}).map(([id,s])=>{
+    const ans=s.answers||{}; let c=0,w=0;
+    for(let i=0;i<QUESTIONS.length;i++){ if(ans[i]===1)c++; else if(ans[i]===0)w++; }
+    const modeKey=s.modeKey||(String(s.mode||'').toLowerCase().includes('serang')?'battle':(String(s.mode||'').toLowerCase().includes('game')?'game':'exam'));
+    const pts=typeof s.points==='number'?s.points:0;
+    return {id,...s,modeKey,points:pts,correctCount:c,wrongCount:w};
+  }).filter(s=>!s.kicked && (!filterModeKey || s.modeKey===filterModeKey));
+  list.sort((a,b)=>(b.points-a.points) || (b.correctCount-a.correctCount) || ((a.loginAt||0)-(b.loginAt||0)));
+  return list;
+}
+function updateLiveRankUI(){
+  const box=document.getElementById('live-rank-box');
+  if(!gameMode && !battleMode){ if(box)box.classList.remove('show'); return; }
+  if(box)box.classList.add('show');
+  const currentModeKey=battleMode?'battle':'game';
+  const merged={...latestSessionStudents};
+  if(myStudentId){
+    merged[myStudentId]={
+      ...(merged[myStudentId]||{}), nama:studentName, kelas:studentClass,
+      modeKey:currentModeKey, points:battleMode?battlePoints:gamePoints,
+      shieldActive:battleMode?isShieldActiveNow():false, shieldUntil:battleMode?shieldUntilTs:0,
+      alive:battleMode?(battlePoints>CONFIG.battleKoPoints):(gameLives>0),
+      finished:resultShown||quizEnded
+    };
+  }
+  const ranked=getSortedPointStandings(merged,currentModeKey);
+  const myIndex=ranked.findIndex(x=>x.id===myStudentId);
+  const myPos=myIndex>=0?myIndex+1:1;
+  const totalPlayers=Math.max(1,ranked.length);
+  const pill=document.getElementById('my-rank-pill');
+  if(pill)pill.textContent=`Posisi Kamu: #${myPos} / ${totalPlayers}`;
+  const strip=document.getElementById('live-rank-strip');
+  if(strip){
+    strip.innerHTML=ranked.map((p,idx)=>{
+      const medal=idx===0?'🥇':(idx===1?'🥈':(idx===2?'🥉':`#${idx+1}`));
+      const isMe=p.id===myStudentId;
+      const isOut=(currentModeKey==='battle' && p.points<=CONFIG.battleKoPoints) || (currentModeKey==='game' && p.alive===false);
+      const showMyShield=(isMe && currentModeKey==='battle' && isShieldActiveNow());
+      return `<div class="rank-chip ${isMe?'me':''} ${isOut?'out':''}">
+        <span>${medal}</span>
+        <span>${escapeHtml(p.nama)}</span>
+        <strong>${p.points} ⭐</strong>
+        ${showMyShield?'<span title="Perisai Kamu Aktif">🛡️</span>':''}
+      </div>`;
+    }).join('');
+  }
+  if(resultShown){ renderResultStandings(ranked); }
+}
+function renderResultStandings(rankedList){
+  const card=document.getElementById('result-standings-card');
+  const container=document.getElementById('result-standings-list');
+  if(!card||!container)return;
+  if((!gameMode && !battleMode) || !rankedList || !rankedList.length){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  let html='<table class="lb-table"><thead><tr><th>Posisi</th><th>Nama</th><th>Kelas</th><th>Perolehan Poin</th><th>Benar</th><th>Status</th></tr></thead><tbody>';
+  rankedList.forEach((p,idx)=>{
+    const pos=idx===0?'🥇 #1':(idx===1?'🥈 #2':(idx===2?'🥉 #3':`#${idx+1}`));
+    const isMe=p.id===myStudentId;
+    const statusText=p.finished?'Selesai':'Sedang Main';
+    html+=`<tr class="${isMe?'me-row':''}"><td>${pos}</td><td>${escapeHtml(p.nama)}${isMe?' (Kamu)':''}</td><td>${escapeHtml(p.kelas||'-')}</td><td><strong>⭐ ${p.points}</strong></td><td>${p.correctCount}/${QUESTIONS.length}</td><td>${statusText}</td></tr>`;
+  });
+  html+='</tbody></table>';
+  container.innerHTML=html;
+}
+function updateGameHUD(popCombo=false){
+  const hud=document.getElementById('game-hud');
+  if(!gameMode){hud.classList.remove('show');return;}
+  hud.classList.add('show');
+  const full=Math.max(0,gameLives);
+  const empty=Math.max(0,CONFIG.gameMaxLives-full);
+  document.getElementById('game-lives').textContent='❤️'.repeat(full)+'🖤'.repeat(empty);
+  const cb=document.getElementById('game-combo');
+  cb.textContent=`🔥 Combo x${Math.max(1,gameStreak)}`;
+  if(popCombo){cb.classList.add('pop');setTimeout(()=>cb.classList.remove('pop'),250);}
+  document.getElementById('game-points').textContent=`⭐ ${gamePoints} Poin`;
+  updateLiveRankUI();
+}
+function canAffordAttack(){ return battleAmmo>0 || battlePoints>=CONFIG.battleAttackPointCost; }
+function canAffordShield(){ return battleAmmo>0 || battlePoints>=CONFIG.battleShieldPointCost; }
+function getShieldCostText(){ return battleAmmo>0?'1 ⚡':`${CONFIG.battleShieldPointCost} ⭐`; }
+function updateBattleHUD(){
+  const hud=document.getElementById('battle-hud');
+  if(!battleMode){hud.classList.remove('show');return;}
+  hud.classList.add('show');
+  const ptsEl=document.getElementById('battle-points');
+  ptsEl.textContent=`⭐ ${battlePoints} Poin`;
+  ptsEl.classList.toggle('negative',battlePoints<0);
+  document.getElementById('battle-ammo').textContent=`⚡ ${battleAmmo} Serangan`;
+  document.getElementById('battle-ko-info').textContent=`Batas KO: ${CONFIG.battleKoPoints} Poin`;
+  const span=Math.abs(CONFIG.battleKoPoints)*2;
+  const clamped=Math.max(CONFIG.battleKoPoints,Math.min(Math.abs(CONFIG.battleKoPoints),battlePoints));
+  const pct=Math.max(0,Math.min(100,Math.round(((clamped-CONFIG.battleKoPoints)/span)*100)));
+  const fill=document.getElementById('battle-points-fill');
+  fill.style.width=`${pct}%`;
+  fill.classList.toggle('danger-zone',battlePoints<0);
+  const remShield=getRemainingShieldSec();
+  const shieldPill=document.getElementById('battle-shield-pill');
+  const shieldBanner=document.getElementById('shield-banner');
+  const shieldBtn=document.getElementById('activate-shield-btn');
+  const durLabel=document.getElementById('shield-dur-label');
+  if(durLabel)durLabel.textContent=String(CONFIG.battleShieldDurationSec);
+  if(remShield>0){
+    shieldPill.textContent=`🛡️ PERISAI ${remShield}s`;
+    shieldPill.classList.add('active');
+    shieldBanner.classList.add('show');
+    if(shieldBtn){ shieldBtn.disabled=true; shieldBtn.textContent=`🛡️ Perisai Aktif (${remShield}s)`; }
+  }else{
+    shieldPill.classList.remove('active');
+    shieldBanner.classList.remove('show');
+    if(shieldBtn){ shieldBtn.disabled=!canAffordShield()||quizEnded||resultShown; shieldBtn.textContent=`🛡️ Aktifkan Perisai (${getShieldCostText()})`; }
+  }
+  const remFreeze=getRemainingFreezeSec();
+  const freezePill=document.getElementById('battle-freeze-pill');
+  const freezeBanner=document.getElementById('freeze-banner');
+  if(remFreeze>0){
+    freezePill.textContent=`❄️ FREEZE ${remFreeze}s`;
+    freezePill.classList.add('active');
+    freezeBanner.classList.add('show');
+  }else{
+    freezePill.classList.remove('active');
+    freezeBanner.classList.remove('show');
+  }
+  renderRivalsList(latestBattlePlayers);
+  updateLiveRankUI();
+}
+async function activateShieldMode(){
+  if(!battleMode||!myStudentId||quizEnded||resultShown)return;
+  if(isShieldActiveNow())return showToast('🛡️ Perisai kamu sudah aktif!',2000);
+  if(!canAffordShield())return showToast(`⚠️ Poin/Serangan belum cukup! Butuh 1 ⚡ atau ${CONFIG.battleShieldPointCost} ⭐.`,2500);
+  let used='';
+  if(battleAmmo>0){ battleAmmo--; used='1 ⚡ Serangan'; }
+  else{ battlePoints-=CONFIG.battleShieldPointCost; used=`${CONFIG.battleShieldPointCost} ⭐ Poin`; }
+  shieldUntilTs=Date.now()+(CONFIG.battleShieldDurationSec*1000);
+  soundShieldUp(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+  showToast(`🛡️ Perisai rahasia aktif ${CONFIG.battleShieldDurationSec} detik (${used})! Lawan tidak akan melihat perisai ini sampai mereka menyerang.`,3500);
+}
+function startBattleStatusTicker(){
+  if(battleStatusInterval)clearInterval(battleStatusInterval);
+  battleStatusInterval=setInterval(()=>{
+    if(!battleMode||quizEnded||resultShown)return;
+    let changed=false;
+    const remFreeze=getRemainingFreezeSec();
+    if(remFreeze===0 && freezeUntilTs>0){ freezeUntilTs=0; recentIncomingHits=0; changed=true; showToast('🔓 Mode Freeze selesai. Kamu sudah bisa diserang lagi!',2500); }
+    const remShield=getRemainingShieldSec();
+    if(remShield===0 && shieldUntilTs>0){ shieldUntilTs=0; changed=true; showToast('🛡️ Durasi perisai bertahan telah habis.',2500); }
+    if(remShield>0 || remFreeze>0 || changed){ updateBattleHUD(); if(changed){ saveQuizState(); syncBattleState(false); } }
+  },1000);
+}
+async function activateFreezeShield(){
+  freezeUntilTs=Date.now()+(CONFIG.battleFreezeDurationSec*1000);
+  recentIncomingHits=0; soundFreeze(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+  showToast(`❄️ Mode Freeze aktif ${CONFIG.battleFreezeDurationSec} detik! Aman dari serangan untuk kumpulkan poin.`,4000);
+}
+function renderRivalsList(playersObj){
+  const list=document.getElementById('rivals-list');
+  if(!list)return;
+  const mergedMap={};
+  Object.entries(latestSessionStudents||{}).forEach(([id,s])=>{
+    if(s && s.modeKey==='battle'){
+      mergedMap[id]={ nama:s.nama, kelas:s.kelas, points:typeof s.points==='number'?s.points:0, alive:s.alive!==false && !s.finished && !s.kicked && (typeof s.points!=='number' || s.points>CONFIG.battleKoPoints), finished:!!s.finished, freezeUntil:typeof s.freezeUntil==='number'?s.freezeUntil:0 };
+    }
+  });
+  Object.entries(playersObj||{}).forEach(([id,p])=>{
+    if(p){
+      const prev=mergedMap[id]||{};
+      mergedMap[id]={ ...prev, nama:p.nama||prev.nama, kelas:p.kelas||prev.kelas, points:typeof p.points==='number'?p.points:(prev.points||0), alive:p.alive!==undefined?p.alive:prev.alive, finished:p.finished!==undefined?p.finished:prev.finished, freezeUntil:typeof p.freezeUntil==='number'?p.freezeUntil:(prev.freezeUntil||0) };
+    }
+  });
+  const entries=Object.entries(mergedMap).filter(([id,p])=>id!==myStudentId && p && p.alive && !p.finished);
+  if(!entries.length){ list.innerHTML='<div style="font-size:.8em;color:#c7d2fe;">Belum ada lawan aktif lain di sesi ini. Ajak teman masuk Mode Battle di sesi yang sama!</div>'; return; }
+  const affordable=canAffordAttack();
+  list.innerHTML=entries.map(([id,p])=>{
+    const costLabel=battleAmmo>0?'1 ⚡':'100 ⭐';
+    const targetFrozen=p.freezeUntil && p.freezeUntil > Date.now();
+    let statusTags='';
+    if(targetFrozen){ statusTags+=` • <span style="color:#67e8f9;">❄️ FREEZE (${Math.ceil((p.freezeUntil-Date.now())/1000)}s)</span>`; }
+    return `<div class="rival-item">
+      <div class="rival-meta">
+        <strong>${escapeHtml(p.nama)} <small style="color:#c7d2fe;">(${escapeHtml(p.kelas||'')})</small></strong>
+        <span class="rival-sub">⭐ ${p.points||0} Poin (KO ${CONFIG.battleKoPoints})${statusTags}</span>
+      </div>
+      <div class="rival-actions">
+        <button class="atk-btn atk-pts" data-target="${id}" data-type="points" ${!affordable||quizEnded||resultShown||targetFrozen?'disabled':''}>🗡️ -${CONFIG.battleDamagePoints} Poin (${costLabel})</button>
+        <button class="atk-btn atk-time" data-target="${id}" data-type="time" ${!affordable||quizEnded||resultShown||targetFrozen?'disabled':''}>❄️ -${CONFIG.battleTimeCut}s (${costLabel})</button>
+      </div>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.atk-btn').forEach(btn=>{ btn.onclick=()=>launchAttack(btn.dataset.target,btn.dataset.type); });
+}
+async function syncBattleState(finishedFlag=false){
+  if(!battleMode||!myStudentId)return;
+  const isKo=battlePoints<=CONFIG.battleKoPoints;
+  const isFrozen=isFrozenNow();
+  const isShielded=isShieldActiveNow();
+  const activeShieldTs=isShielded?shieldUntilTs:0;
+  try{
+    await sessionRef(`battle/${myStudentId}`).update({
+      nama:studentName, kelas:studentClass, points:battlePoints, ammo:battleAmmo, kills:battleKills,
+      freezeUntil:isFrozen?freezeUntilTs:0, shieldUntil:activeShieldTs, shieldActive:isShielded,
+      alive:!isKo && !finishedFlag, finished:finishedFlag || isKo, updatedAt:Date.now()
+    });
+    await fbUpdateStudentProgress({ points:battlePoints, ammo:battleAmmo, alive:!isKo && !finishedFlag, frozen:isFrozen, shieldUntil:activeShieldTs, shieldActive:isShielded });
+  }catch(e){}
+}
+async function spendAttackResource(){
+  if(battleAmmo>0){ battleAmmo--; return '1 ⚡ Serangan'; }
+  if(battlePoints>=CONFIG.battleAttackPointCost){ battlePoints-=CONFIG.battleAttackPointCost; return `${CONFIG.battleAttackPointCost} ⭐ Poin`; }
+  return null;
+}
+async function launchAttack(targetId,type){
+  if(!battleMode||!myStudentId||quizEnded||resultShown)return;
+  const target=latestBattlePlayers[targetId] || latestSessionStudents[targetId];
+  if(!target || target.alive===false || target.finished)return showToast('⚠️ Lawan sudah tidak aktif.',2500);
+  if(target.freezeUntil && target.freezeUntil>Date.now()){ return showToast(`❄️ ${target.nama} sedang dalam Mode Freeze / Perlindungan!`,2500); }
+  const used=await spendAttackResource();
+  if(!used)return showToast('⚠️ Poin/Serangan belum cukup! Jawab soal benar untuk mengisi.',2500);
+  const attackId='atk_'+Date.now()+'_'+Math.random().toString(36).substring(2,6);
+  try{
+    await sessionRef(`battleAttacks/${targetId}/${attackId}`).set({
+      fromId:myStudentId, fromName:studentName, type,
+      damagePoints:type==='points'?CONFIG.battleDamagePoints:0,
+      cutTime:type==='time'?CONFIG.battleTimeCut:0, createdAt:Date.now()
+    });
+    soundAttack(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+    if(type==='points'){ showToast(`🗡️ Kamu menyerang ${target.nama} (-${CONFIG.battleDamagePoints} Poin) dengan ${used}!`,2500); }
+    else{ showToast(`❄️ Kamu memotong waktu ${target.nama} (-${CONFIG.battleTimeCut}s) dengan ${used}!`,2500); }
+  }catch(e){ showToast('❌ Gagal mengirim serangan.',2500); }
+}
+function bindSessionStudentsRankListener(){
+  const sr=sessionRef('students');
+  const cb=sr.on('value',snap=>{
+    latestSessionStudents=snap.val()||{};
+    updateLiveRankUI();
+    if(battleMode)renderRivalsList(latestBattlePlayers);
+  });
+  activeListeners.push(()=>sr.off('value',cb));
+}
+function bindBattleListeners(){
+  if(!battleMode||!myStudentId)return;
+  startBattleStatusTicker();
+  const br=sessionRef('battle');
+  const c1=br.on('value',snap=>{
+    latestBattlePlayers=snap.val()||{};
+    renderRivalsList(latestBattlePlayers);
+  });
+  activeListeners.push(()=>br.off('value',c1));
+  const rr=sessionRef(`battleReflected/${myStudentId}`);
+  const c3=rr.on('child_added',async snap=>{
+    const refAtk=snap.val();
+    if(!refAtk||quizEnded||resultShown)return;
+    try{await snap.ref.remove();}catch(e){}
+    const reflectDmg=refAtk.reflectPoints||CONFIG.battleReflectDamagePoints;
+    battlePoints-=reflectDmg;
+    triggerShake(); soundReflect(); triggerBonusFloat(`↩️ -${reflectDmg} ⭐`,false);
+    showToast(`⚠️ GAGAL MENYERANG! ${refAtk.byName} sedang memakai mode perisai — serangan berbalik dan poin kamu berkurang ${reflectDmg} (KO di ${CONFIG.battleKoPoints}).`,4500);
+    updateBattleHUD(); saveQuizState();
+    if(battlePoints<=CONFIG.battleKoPoints){
+      await syncBattleState(true);
+      forceEndQuiz(`KO — Gagal menyerang karena perisai ${refAtk.byName}, poin ${battlePoints} (batas ${CONFIG.battleKoPoints})`);
+    }else{
+      await syncBattleState(false);
+    }
+  });
+  activeListeners.push(()=>rr.off('child_added',c3));
+  const ar=sessionRef(`battleAttacks/${myStudentId}`);
+  const c2=ar.on('child_added',async snap=>{
+    const atk=snap.val();
+    if(!atk||quizEnded||resultShown)return;
+    try{await snap.ref.remove();}catch(e){}
+    if(isShieldActiveNow()){
+      soundReflect(); triggerBonusFloat('🛡️ PANTUL!',true);
+      const reflectId='ref_'+Date.now()+'_'+Math.random().toString(36).substring(2,6);
+      if(atk.fromId){
+        try{ await sessionRef(`battleReflected/${atk.fromId}/${reflectId}`).set({ byId:myStudentId, byName:studentName, reflectPoints:CONFIG.battleReflectDamagePoints, originalType:atk.type||'points', createdAt:Date.now() }); }catch(e){}
+      }
+      showToast(`🛡️ PERISAI MEMANTULKAN SERANGAN! Serangan ${atk.fromName} berbalik dan mengurangi poinnya -${CONFIG.battleReflectDamagePoints} Poin!`,3800);
+      updateBattleHUD();
+      return;
+    }
+    if(isFrozenNow()){ showToast(`🛡️ Serangan ${atk.fromName} ditangkis Mode Freeze!`,2200); return; }
+    recentIncomingHits++;
+    if(atk.type==='points'){
+      const dmg=atk.damagePoints||CONFIG.battleDamagePoints;
+      battlePoints-=dmg;
+      triggerShake(); soundHit(); triggerBonusFloat(`-${dmg} ⭐`,false);
+      showToast(`💥 Diserang ${atk.fromName}! Poin kamu berkurang ${dmg} (KO di ${CONFIG.battleKoPoints}).`,3000);
+      updateBattleHUD(); saveQuizState();
+      if(battlePoints<=CONFIG.battleKoPoints){
+        await syncBattleState(true);
+        forceEndQuiz(`KO — Poin mencapai ${battlePoints} (batas ${CONFIG.battleKoPoints})`);
+        return;
+      }
+      if(recentIncomingHits>=CONFIG.battleHitsBeforeFreeze){ await activateFreezeShield(); }
+      else{ await syncBattleState(false); }
+    }else if(atk.type==='time'){
+      const cut=atk.cutTime||CONFIG.battleTimeCut;
+      if(!answered && timeLeft>1){ timeLeft=Math.max(1,timeLeft-cut); updateTimerDisplay(); }
+      triggerShake(); soundHit(); triggerBonusFloat(`-${cut}s!`,false);
+      showToast(`❄️ ${atk.fromName} memotong waktumu -${cut} detik!`,3000);
+      if(recentIncomingHits>=CONFIG.battleHitsBeforeFreeze){ await activateFreezeShield(); }
+    }
+  });
+  activeListeners.push(()=>ar.off('child_added',c2));
+}
+function triggerBonusFloat(text,isPositive=true){ const el=document.getElementById('bonus-float'); el.textContent=text; el.style.color=isPositive?'#28a745':'#dc3545'; el.classList.remove('animate'); void el.offsetWidth; el.classList.add('animate'); }
+function triggerShake(){ const c=document.getElementById('main-container'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+function renderStudentRows(obj,target,withKick){
+  const entries=Object.entries(obj||{});
+  if(!entries.length){target.innerHTML='<p class="lb-empty">Belum ada siswa yang login.</p>';return;}
+  entries.sort((a,b)=>{
+    const pa=typeof a[1].points==='number'?a[1].points:0;
+    const pb=typeof b[1].points==='number'?b[1].points:0;
+    if(pb!==pa)return pb-pa;
+    const ca=Object.values(a[1].answers||{}).filter(v=>v===1).length;
+    const cb=Object.values(b[1].answers||{}).filter(v=>v===1).length;
+    if(cb!==ca)return cb-ca;
+    return (a[1].loginAt||0)-(b[1].loginAt||0);
+  });
+  let html='';
+  entries.forEach(([id,s],idx)=>{
+    const ans=s.answers||{};let c=0,w=0;const cells=[];
+    for(let i=0;i<QUESTIONS.length;i++){ if(ans[i]===1){cells.push('<span class="pcell correct"></span>');c++;} else if(ans[i]===0){cells.push('<span class="pcell wrong"></span>');w++;} else cells.push('<span class="pcell"></span>'); }
+    const pts=typeof s.points==='number'?s.points:0;
+    const isGameOrBattle=(s.modeKey==='game'||s.modeKey==='battle'||String(s.mode||'').toLowerCase().includes('game')||String(s.mode||'').toLowerCase().includes('serang'));
+    const isOnlineTeacherMode=(s.modeKey==='exam'||s.modeKey==='game'||s.modeKey==='battle'||(!s.modeKey && !String(s.mode||'').toLowerCase().includes('latihan')));
+    const rankClass=idx===0?'top1':(idx===1?'top2':(idx===2?'top3':''));
+    const rankText=idx===0?'🥇 #1':(idx===1?'🥈 #2':(idx===2?'🥉 #3':`#${idx+1}`));
+    let row='student-row',badge='<span class="badge-status waiting">Menunggu</span>';
+    if(s.kicked){row+=' kicked';badge='<span class="badge-status out">Dikeluarkan</span>';}
+    else if(s.finished){row+=' finished';badge=`<span class="badge-status done">Selesai ${s.score}/${s.total}</span>`;}
+    else if(c+w>0){badge=`<span class="badge-status playing">Mengerjakan ${c+w}/${QUESTIONS.length}</span>`;}
+    else if(TEACHER_STATUS==='started'&&withKick){badge='<span class="badge-status waiting">Menunggu Izin Masuk</span>';}
+    let extraInfo='';
+    if(s.modeKey==='game' && typeof s.lives==='number'){ extraInfo+=` &nbsp;|&nbsp; ❤️ ${Math.max(0,s.lives)} &nbsp;|&nbsp; 🔥 x${Math.max(1,s.streak||1)}`; }
+    else if(s.modeKey==='battle'){
+      if(s.frozen || (s.freezeUntil && s.freezeUntil>Date.now()))extraInfo+=` &nbsp;|&nbsp; ❄️ FREEZE`;
+      if(s.alive===false && !s.finished)extraInfo+=` &nbsp;|&nbsp; 💀 KO`;
+    }
+    let completionHtml='';
+    if(s.finished && isOnlineTeacherMode){
+      const endTs=s.finishedAt||Date.now();
+      const startTs=s.startedAt||s.loginAt||endTs;
+      const jamDone=fmtTime(endTs);
+      const durDone=s.durationText||formatDurationMs(endTs-startTs);
+      completionHtml=`<div class="student-meta" style="color:#155724;font-weight:700;">🕒 SELESAI MENGERJAKAN JAM ${jamDone}, WAKTU PENGERJAAN ${durDone}</div>`;
+    }
+    let btnHtml='';
+    if(withKick){
+      if(s.kicked){btnHtml=`<button class="restore-btn" data-id="${id}">↩️ BATALKAN KICK</button>`;}
+      else{
+        btnHtml=`<button class="kick-btn" data-id="${id}" ${s.finished?'disabled':''}>🚪 KELUARKAN</button>`;
+        if(TEACHER_STATUS==='started'&&!s.finished&&c+w===0){btnHtml+=` <button class="allow-btn" data-id="${id}">✅ IZINKAN MASUK</button>`;}
+      }
+    }
+    const pointPillHtml=isGameOrBattle ? `<span class="points-pill-teacher ${pts<0?'neg':''}">⭐ ${pts} Poin</span>` : '';
+    html+=`<div class="${row}">
+      <span class="rank-badge ${rankClass}">${rankText}</span>
+      <div class="student-info">
+        <div><strong>${escapeHtml(s.nama)}</strong> <small style="color:#888;">(${escapeHtml(s.kelas)})</small> ${pointPillHtml} ${s.mode?`<span class="badge-status waiting">${escapeHtml(s.mode)}</span>`:''} ${badge}</div>
+        <div class="student-meta">🕐 Login: ${fmtTime(s.loginAt)} &nbsp;|&nbsp; <span>✅ ${c} • ❌ ${w}</span>${extraInfo} ${s.restoredAt?` &nbsp;|&nbsp; 🔄 Direstore: ${fmtTime(s.restoredAt)}`:''} ${s.rejoinAt?` &nbsp;|&nbsp; ✅ Diizinkan masuk: ${fmtTime(s.rejoinAt)}`:''}</div>
+        ${completionHtml}
+        <div class="progress-strip">${cells.join('')}</div>
+      </div>
+      ${btnHtml}
+    </div>`;
+  });
+  target.innerHTML=html;
+  if(withKick){
+    target.querySelectorAll('.kick-btn').forEach(b=>{b.onclick=()=>handleKick(b.dataset.id,b);});
+    target.querySelectorAll('.restore-btn').forEach(b=>{b.onclick=()=>handleRestore(b.dataset.id,b);});
+    target.querySelectorAll('.allow-btn').forEach(b=>{b.onclick=()=>handleAllowRejoin(b.dataset.id,b);});
+  }
+}
+async function handleKick(id,btn){ if(btn.dataset.confirm!=='1'){btn.dataset.confirm='1';btn.textContent='⚠️ YAKIN? KLIK LAGI';btn.style.background='#ff9800';setTimeout(()=>{if(btn.isConnected){btn.dataset.confirm='';btn.textContent='🚪 KELUARKAN';btn.style.background='';}},3000);return;} btn.dataset.confirm=''; const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa'; if(!confirm(`Keluarkan "${name}" dari sesi?`))return; btn.disabled=true;btn.textContent='⏳...'; try{await sessionRef(`students/${id}/kicked`).set(true);await sessionRef(`kicked/${id}`).set(true);await sessionRef(`students/${id}`).update({kickedAt:Date.now(),allowRejoin:null});} catch(e){alert('Gagal: '+e.message);btn.disabled=false;btn.textContent='🚪 KELUARKAN';} }
+async function handleRestore(id,btn){ const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa'; if(!confirm(`BATALKAN KICK untuk "${name}"?`))return; btn.disabled=true;btn.textContent='⏳ Memulihkan...'; try{await sessionRef(`kicked/${id}`).remove();await sessionRef(`students/${id}`).update({kicked:false,kickedAt:null,restoredAt:Date.now(),finished:false,score:0,points:0,answers:{},allowRejoin:null,note:'DIRestore oleh guru - boleh login ulang'});showToast(`✅ Kick "${name}" dibatalkan.`,4000);} catch(e){alert('Gagal restore: '+e.message);btn.disabled=false;btn.textContent='↩️ BATALKAN KICK';} }
+async function handleAllowRejoin(id,btn){ const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa'; if(!confirm(`Izinkan "${name}" masuk sesi sekarang?`))return; btn.disabled=true;btn.textContent='⏳...'; try{await sessionRef(`kicked/${id}`).remove();await sessionRef(`students/${id}`).update({allowRejoin:true,rejoinAt:Date.now(),kicked:false,finished:false});showToast(`✅ "${name}" diizinkan masuk sesi.`,3000);} catch(e){alert('Gagal: '+e.message);btn.disabled=false;btn.textContent='✅ IZINKAN MASUK';} }
+function runCountdown(cb){
+  const ov=document.getElementById('countdown-overlay');const n=document.getElementById('countdown-number');const h=document.getElementById('countdown-hint');
+  ov.classList.add('show');
+  const hintText=battleMode?`TEST KOTOBA JFT — Battle: KO di ${CONFIG.battleKoPoints} Poin, Perisai rahasia memantulkan serangan! ⚔️🛡️`:(gameMode?'TEST KOTOBA JFT — Siapkan refleks & combo! 🎮':'Bersiap…');
+  const seq=['3','2','1','MULAI!'];let i=0;
+  const tick=()=>{
+    if(i>=seq.length){ov.classList.remove('show');setTimeout(cb,350);return;}
+    const lab=seq[i];n.textContent=lab;n.classList.remove('pop','go');void n.offsetWidth;
+    if(lab==='MULAI!'){n.classList.add('go');soundCountdownGo();h.textContent='Semoga berhasil! 🎌';}
+    else{soundCountdownBeep();h.textContent=hintText;}
+    n.classList.add('pop');i++;setTimeout(tick,1000);
+  };
+  tick();
+}
+function startLatihan(){
+  studentName=document.getElementById('student-name').value.trim();
+  studentClass=document.getElementById('student-class').value.trim();
+  if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}
+  if(QUESTIONS.length===0){alert('Belum ada soal.');return;}
+  initAudio();examMode=false;gameMode=false;battleMode=false;wasKicked=false;launchQuiz();
+}
+async function enterTeacherControlledLobby(selectedMode){
+  studentName=document.getElementById('student-name').value.trim();
+  studentClass=document.getElementById('student-class').value.trim();
+  if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}
+  if(QUESTIONS.length===0){alert('Belum ada soal.');return;}
+  initAudio();
+  examMode=(selectedMode==='exam'); gameMode=(selectedMode==='game'); battleMode=(selectedMode==='battle');
+  wasKicked=false;
+  gameLives=CONFIG.gameMaxLives;gameStreak=0;gameMaxStreak=0;gamePoints=0;
+  battlePoints=CONFIG.battleStartPoints;battleAmmo=0;battleKills=0;recentIncomingHits=0;freezeUntilTs=0;shieldUntilTs=0;
+  const modeLabel=getSelectedModeLabel(); const modeKey=getSelectedModeKey();
+  try{
+    await fbRegister(studentName,studentClass,modeLabel,modeKey);
+    if(battleMode){
+      await sessionRef(`battleAttacks/${myStudentId}`).remove();
+      await sessionRef(`battleReflected/${myStudentId}`).remove();
+      await syncBattleState(false);
+    }
+  }catch(e){ alert('Gagal terhubung ke Firebase: '+e.message); return; }
+  MY_WAIT_START=Date.now();
+  document.getElementById('waiting-title').textContent=`⏳ Ruang Tunggu — ${modeLabel}`;
+  document.getElementById('waiting-subtitle').textContent='Menunggu guru menekan tombol MULAI…';
+  document.getElementById('waiting-notice').innerHTML=`🔔 <b>${modeLabel} akan dimulai oleh guru. Bersiaplah!</b><br><span style="font-size:.85em;font-weight:400;">Halaman ini update otomatis. Jangan tutup sampai guru menekan MULAI.</span>`;
+  document.getElementById('waiting-name').textContent=studentName;
+  document.getElementById('waiting-class').textContent=studentClass;
+  document.getElementById('waiting-mode').textContent=modeLabel;
+  showScreen('waiting-screen');
+  bindWaitingListeners();
+}
+function bindWaitingListeners(){
+  const lr=sessionRef('students');
+  const c1=lr.on('value',snap=>{ const d=snap.val()||{}; latestSessionStudents=d; document.getElementById('waiting-count').textContent=Object.keys(d).length; renderStudentRows(d,document.getElementById('waiting-list'),false); });
+  activeListeners.push(()=>lr.off('value',c1));
+  bindQuizControlListeners(true);
+}
+function bindQuizControlListeners(isWaiting){
+  if(quizControlBound) return;
+  quizControlBound=true;
+  const sr=sessionRef('status');
+  const c2=sr.on('value',async snap=>{
+    const st=snap.val();
+    if(st==='started' && isWaiting && !document.getElementById('waiting-screen').classList.contains('hidden')){
+      try{
+        const meSnap=await sessionRef(`students/${myStudentId}`).once('value');
+        const me=meSnap.val()||{};
+        if(me.allowRejoin){
+          await sessionRef(`students/${myStudentId}/allowRejoin`).remove();
+          showToast('✅ Guru mengizinkan kamu masuk sesi...',2000);
+          sr.off('value',c2); quizControlBound=false; bindQuizControlListeners(false); launchQuiz(); return;
+        }
+        const startedSnap=await sessionRef('startedAt').once('value');
+        const startedAt=startedSnap.val()||0;
+        if(startedAt && MY_WAIT_START && startedAt < MY_WAIT_START - 2000){
+          if(!MY_SEEN_STARTED_AT || MY_SEEN_STARTED_AT!==startedAt){
+            MY_SEEN_STARTED_AT=startedAt;
+            showToast('⏳ Sesi sudah dimulai sebelum kamu login. Tunggu guru klik ✅ IZINKAN MASUK...',5000);
+          }
+          return;
+        }
+      }catch(e){}
+      sr.off('value',c2); quizControlBound=false; bindQuizControlListeners(false); launchQuiz();
+    } else if(st==='ended'){
+      if(!document.getElementById('quiz-screen').classList.contains('hidden')){ forceEndQuiz('DIAKHIRI GURU'); }
+      else if(!document.getElementById('waiting-screen').classList.contains('hidden')){
+        showToast('🛑 Sesi diakhiri oleh guru sebelum Anda mulai.',3000);
+        cleanupListeners(); setTimeout(()=>showScreen('menu-screen'),2000);
+      }
+    }
+  });
+  activeListeners.push(()=>{try{sr.off('value',c2);}catch(e){} quizControlBound=false;});
+  const kr=sessionRef(`kicked/${myStudentId}`);
+  const c3=kr.on('value',snap=>{ if(snap.val()===true){ handleKickedByTeacher(); }});
+  activeListeners.push(()=>{try{kr.off('value',c3);}catch(e){}});
+  const ar=sessionRef(`students/${myStudentId}/allowRejoin`);
+  const c4=ar.on('value',async snap=>{
+    if(snap.val()===true && !document.getElementById('waiting-screen').classList.contains('hidden')){
+      try{await sessionRef(`students/${myStudentId}/allowRejoin`).remove();}catch(e){}
+      sr.off('value',c2); quizControlBound=false; bindQuizControlListeners(false); launchQuiz();
+    }
+  });
+  activeListeners.push(()=>{try{ar.off('value',c4);}catch(e){}});
+}
+async function handleKickedByTeacher(){
+  if(wasKicked) return;
+  wasKicked=true;
+  clearQuizState();
+  if(!document.getElementById('quiz-screen').classList.contains('hidden')){
+    showToast('⚠️ Guru mengeluarkan Anda.',5000);
+    forceEndQuiz('DIKELUARKAN GURU');
+    setTimeout(()=>{ cleanupListeners(); showScreen('menu-screen'); },3500);
+  } else {
+    cleanupListeners(); showScreen('menu-screen');
+  }
+}
+function initTeacherPanel(){
+  document.getElementById('teacher-session').textContent=CURRENT_SESSION;showScreen('teacher-screen');
+  const lr=sessionRef('students');
+  const c1=lr.on('value',snap=>{const d=snap.val()||{};LAST_TEACHER_STUDENTS=d;document.getElementById('teacher-count').textContent=Object.keys(d).length;renderStudentRows(d,document.getElementById('teacher-list'),true);});
+  activeListeners.push(()=>lr.off('value',c1));
+  const sr=sessionRef('status');
+  const c2=sr.on('value',snap=>{TEACHER_STATUS=snap.val()||'waiting';updateTeacherStatusUI(TEACHER_STATUS);if(Object.keys(LAST_TEACHER_STUDENTS).length||document.getElementById('teacher-list')){renderStudentRows(LAST_TEACHER_STUDENTS,document.getElementById('teacher-list'),true);}});
+  activeListeners.push(()=>sr.off('value',c2));
+}
+function updateTeacherStatusUI(st){const lbl=document.getElementById('teacher-status');const sb=document.getElementById('teacher-start-btn');const eb=document.getElementById('teacher-end-btn');if(st==='started'){lbl.textContent='STARTED ✅';lbl.style.color='#28a745';sb.disabled=true;sb.textContent='✅ SESI SEDANG BERJALAN';eb.disabled=false;}else if(st==='ended'){lbl.textContent='ENDED 🛑';lbl.style.color='#dc3545';sb.disabled=true;sb.textContent='✅ SESI SUDAH BERAKHIR';eb.disabled=true;}else{lbl.textContent='WAITING ⏳';lbl.style.color='#856404';sb.disabled=false;sb.textContent='▶️ MULAI SESI SEKARANG';eb.disabled=true;}}
+document.getElementById('teacher-start-btn').onclick=async()=>{if(!confirm('Yakin MEMULAI sesi untuk semua siswa sekarang?'))return;const b=document.getElementById('teacher-start-btn');b.disabled=true;b.textContent='⏳ Memulai…';try{await sessionRef('status').set('started');await sessionRef('startedAt').set(Date.now());await sessionRef('endedAt').remove();await sessionRef('mode').set('GuruControlled');}catch(e){alert('Gagal memulai: '+e.message);b.disabled=false;b.textContent='▶️ MULAI SESI SEKARANG';}};
+document.getElementById('teacher-end-btn').onclick=async()=>{if(!confirm('AKHIRI sesi?'))return;try{await sessionRef('status').set('ended');await sessionRef('endedAt').set(Date.now());showToast('✅ Sesi diakhiri.',3000);}catch(e){alert('Gagal: '+e.message);}};
+document.getElementById('teacher-reset-btn').onclick=async()=>{if(!confirm('Reset sesi?'))return;try{await sessionRef('students').remove();await sessionRef('kicked').remove();await sessionRef('battle').remove();await sessionRef('battleAttacks').remove();await sessionRef('battleReflected').remove();await sessionRef('status').set('waiting');await sessionRef('startedAt').remove();await sessionRef('endedAt').remove();showToast('✅ Sesi di-reset.',3000);}catch(e){alert('Gagal reset: '+e.message);}};
+document.getElementById('teacher-copy-link-btn').onclick=()=>{const u=new URL(window.location.href);u.searchParams.delete('guru');u.searchParams.delete('role');u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();navigator.clipboard.writeText(l).then(()=>alert('✅ Link siswa disalin:\n\n'+l)).catch(()=>prompt('Salin link:',l));};
+
+function launchQuiz(){
+  runCountdown(()=>{
+    current=0;score=0;answered=false;userAnswers=[];quizEnded=false;resultShown=false;
+    quizStartedAt=Date.now();
+    if(myStudentId && isTeacherControlledMode()){
+      fbUpdateStudentProgress({ startedAt:quizStartedAt });
+    }
+    order=CONFIG.shuffleQuestions?shuffle(QUESTIONS.map((_,i)=>i)):QUESTIONS.map((_,i)=>i);
+    if(gameMode || battleMode){ bindSessionStudentsRankListener(); }
+    updateGameHUD(false); updateBattleHUD(); updateLiveRankUI();
+    if(battleMode)bindBattleListeners();
+    showScreen('quiz-screen');
+    renderQuestion();
+    saveQuizState();
+  });
+}
+function forceEndQuiz(reason){
+  if(quizEnded||resultShown) return;
+  quizEnded=true; clearInterval(timerInterval); answered=true;
+  document.querySelectorAll('.option').forEach(el=>el.classList.add('disabled'));
+  if(battleMode)syncBattleState(true);
+  showToast('🛑 '+reason+'. Laporan dikirim apa adanya…',3000);
+  while(userAnswers.length<order.length){const qIdx=order[userAnswers.length];userAnswers.push({qIdx,selected:-1,correct:QUESTIONS[qIdx].a,isCorrect:false,timedOut:true});}
+  setTimeout(()=>showResult(reason),1200);
+}
+function renderQuestion(){
+  answered=false;
+  const qIdx=order[current]; let q=QUESTIONS[qIdx]; let options=q.o.slice(); let correct=q.a;
+  if(CONFIG.shuffleOptions || gameMode || battleMode){
+    const pairs=options.map((opt,i)=>({opt,isCorrect:i===correct}));
+    const sh=shuffle(pairs);
+    options=sh.map(p=>p.opt); correct=sh.findIndex(p=>p.isCorrect);
+  }
+  q={...q,o:options,a:correct}; currentQ=q;
+  document.getElementById('question-text').textContent=q.q;
+  document.getElementById('progress-text').textContent=`Soal ${current+1} / ${order.length}`;
+  document.getElementById('score-text').textContent=`Benar: ${score}`;
+  document.getElementById('progress-fill').style.width=`${(current/order.length)*100}%`;
+  const c=document.getElementById('options-container');c.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='option';
+    b.innerHTML=`<span class="label">${LABELS[i]}.</span> <span>${opt}</span>`;
+    b.onclick=()=>selectAnswer(i,q);
+    c.appendChild(b);
+  });
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.innerHTML='';
+  const nextBtn=document.getElementById('next-btn');
+  nextBtn.style.display='block';
+  nextBtn.disabled=true;
+  nextBtn.textContent=current===order.length-1?'Lihat Hasil →':'LANJUTKAN →';
+  startTimer(q);
+}
+function startTimer(q){
+  clearInterval(timerInterval);
+  const el=document.getElementById('timer-display');
+  const tot=getQuestionTime(q); totalQuestionTime=tot;
+  if(tot<=0){el.style.display='none';return;}
+  el.style.display='inline-block'; timeLeft=tot; updateTimerDisplay();
+  timerInterval=setInterval(()=>{
+    timeLeft--; updateTimerDisplay();
+    if(timeLeft<=5&&timeLeft>0)soundTick();
+    if(timeLeft<=0){clearInterval(timerInterval);timeOut();}
+  },1000);
+}
+function updateTimerDisplay(){const el=document.getElementById('timer-display');el.textContent=`⏱️ ${timeLeft}s`;el.classList.toggle('warning',timeLeft<=5);}
+function timeOut(){
+  if(answered||quizEnded)return;
+  answered=true;
+  const q=currentQ; const qIdx=order[current];
+  userAnswers.push({qIdx,selected:-1,correct:q.a,isCorrect:false,timedOut:true});
+  document.querySelectorAll('.option').forEach((el,i)=>{el.classList.add('disabled');if(i===q.a)el.classList.add('correct');});
+  if(battleMode){
+    battlePoints-=CONFIG.battleTimeoutPenaltyPoints;
+    fbUpdateAnswer(qIdx,false,{points:battlePoints,alive:battlePoints>CONFIG.battleKoPoints});
+    updateBattleHUD(); syncBattleState(battlePoints<=CONFIG.battleKoPoints);
+    triggerShake(); soundWrong(); triggerBonusFloat(`⏰ -${CONFIG.battleTimeoutPenaltyPoints} ⭐`,false);
+    const fb=document.getElementById('feedback');
+    fb.className='feedback show wrong';
+    fb.innerHTML=`⏰ Waktu habis! -${CONFIG.battleTimeoutPenaltyPoints} Poin (KO di ${CONFIG.battleKoPoints}). Jawaban: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>`;
+    const nb=document.getElementById('next-btn');
+    nb.disabled=false;
+    nb.textContent=(battlePoints<=CONFIG.battleKoPoints||current===order.length-1)?'Lihat Hasil →':'LANJUTKAN →';
+    saveQuizState();
+    return;
+  }
+  if(gameMode){
+    gameStreak=0; gameLives--;
+    fbUpdateAnswer(qIdx,false,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:gameLives>0});
+    updateGameHUD(false); triggerShake(); soundWrong(); triggerBonusFloat('⏰ -1 ❤️',false);
+    const fb=document.getElementById('feedback');
+    fb.className='feedback show wrong';
+    fb.innerHTML=`⏰ Waktu habis! -1 Nyawa. Jawaban: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>`;
+    const nb=document.getElementById('next-btn');
+    nb.disabled=false;
+    nb.textContent=(gameLives<=0||current===order.length-1)?'Lihat Hasil →':'LANJUTKAN →';
+    saveQuizState();
+    return;
+  }
+  if(examMode)fbUpdateAnswer(qIdx,false);
+  if(!examMode){
+    soundWrong();
+    const fb=document.getElementById('feedback');
+    fb.className='feedback show wrong';
+    fb.innerHTML=`⏰ Waktu habis! Jawaban benar: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;
+  }
+  const nb=document.getElementById('next-btn');
+  nb.disabled=false;
+  nb.textContent=current===order.length-1?'Lihat Hasil →':'LANJUTKAN →';
+  document.getElementById('score-text').textContent=`Benar: ${score}`;
+  saveQuizState();
+}
+function selectAnswer(sel,q){
+  if(answered||quizEnded)return;
+  answered=true; clearInterval(timerInterval);
+  const qIdx=order[current]; const corr=q.a;
+  const opts=document.querySelectorAll('.option');
+  const isCorrect=sel===corr;
+  if(battleMode){
+    opts.forEach((el,i)=>{ el.classList.add('disabled'); if(i===corr)el.classList.add('correct'); if(i===sel&&i!==corr)el.classList.add('wrong'); });
+    userAnswers.push({qIdx,selected:sel,correct:corr,isCorrect});
+    const fb=document.getElementById('feedback');
+    if(isCorrect){
+      score++;
+      const earned=60+Math.round((timeLeft/Math.max(1,totalQuestionTime))*40);
+      battlePoints+=earned; battleAmmo++;
+      fbUpdateAnswer(qIdx,true,{points:battlePoints,ammo:battleAmmo,alive:true});
+      soundCorrect(); triggerBonusFloat(`+${earned} ⭐ & +1 ⚡`,true);
+      fb.className='feedback show correct';
+      fb.innerHTML=`⚔️ Benar! Dapat <b>+${earned} Poin</b> &amp; <b>+1 ⚡ Serangan</b>! Pilih lawan di panel atas atau aktifkan 🛡️ Perisai, lalu klik <b>LANJUTKAN</b>.`;
+      updateBattleHUD(); syncBattleState(false);
+    }else{
+      battlePoints-=CONFIG.battleWrongPenaltyPoints;
+      fbUpdateAnswer(qIdx,false,{points:battlePoints,alive:battlePoints>CONFIG.battleKoPoints});
+      triggerShake(); soundWrong(); triggerBonusFloat(`-${CONFIG.battleWrongPenaltyPoints} ⭐`,false);
+      fb.className='feedback show wrong';
+      fb.innerHTML=`💥 Salah! -${CONFIG.battleWrongPenaltyPoints} Poin (KO di ${CONFIG.battleKoPoints}). Jawaban: <b>${LABELS[corr]}. ${q.o[corr]}</b>`;
+      updateBattleHUD(); syncBattleState(battlePoints<=CONFIG.battleKoPoints);
+    }
+    document.getElementById('score-text').textContent=`Benar: ${score}`;
+    const nb=document.getElementById('next-btn');
+    nb.disabled=false;
+    nb.textContent=(battlePoints<=CONFIG.battleKoPoints||current===order.length-1)?'Lihat Hasil →':'LANJUTKAN →';
+    saveQuizState();
+    return;
+  }
+  if(gameMode){
+    opts.forEach((el,i)=>{ el.classList.add('disabled'); if(i===corr)el.classList.add('correct'); if(i===sel&&i!==corr)el.classList.add('wrong'); });
+    userAnswers.push({qIdx,selected:sel,correct:corr,isCorrect});
+    const fb=document.getElementById('feedback');
+    if(isCorrect){
+      score++; gameStreak++;
+      if(gameStreak>gameMaxStreak)gameMaxStreak=gameStreak;
+      const speedBonus=Math.round((timeLeft/Math.max(1,totalQuestionTime))*50);
+      const earned=(100+speedBonus)*gameStreak;
+      gamePoints+=earned;
+      fbUpdateAnswer(qIdx,true,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:true});
+      updateGameHUD(true); soundCombo(gameStreak); triggerBonusFloat(`+${earned} Poin!`,true);
+      fb.className='feedback show correct';
+      fb.innerHTML=`⚡ Tepat! +${earned} Poin (Combo x${gameStreak})`;
+    }else{
+      gameStreak=0; gameLives--;
+      fbUpdateAnswer(qIdx,false,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:gameLives>0});
+      updateGameHUD(false); triggerShake(); soundWrong(); triggerBonusFloat('💔 -1 Nyawa',false);
+      fb.className='feedback show wrong';
+      fb.innerHTML=`💥 Salah! Jawaban: <b>${LABELS[corr]}. ${q.o[corr]}</b>`;
+    }
+    document.getElementById('score-text').textContent=`Benar: ${score}`;
+    const nb=document.getElementById('next-btn');
+    nb.disabled=false;
+    nb.textContent=(gameLives<=0||current===order.length-1)?'Lihat Hasil →':'LANJUTKAN →';
+    saveQuizState();
+    return;
+  }
+  if(examMode){
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===sel)el.classList.add('selected');});
+    if(isCorrect)score++;
+    userAnswers.push({qIdx,selected:sel,correct:corr,isCorrect});
+    fbUpdateAnswer(qIdx,isCorrect);
+  }else{
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===corr)el.classList.add('correct');if(i===sel&&i!==corr)el.classList.add('wrong');});
+    if(isCorrect){score++;soundCorrect();}else soundWrong();
+    userAnswers.push({qIdx,selected:sel,correct:corr,isCorrect});
+    const fb=document.getElementById('feedback');
+    fb.className='feedback show '+(isCorrect?'correct':'wrong');
+    fb.innerHTML=isCorrect?`✅ Benar!${q.p?`<small>💡 ${q.p}</small>`:''}`:`❌ Salah. Jawaban benar: <b>${LABELS[corr]}. ${q.o[corr]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;
+  }
+  document.getElementById('score-text').textContent=`Benar: ${score}`;
+  const nb=document.getElementById('next-btn');
+  nb.disabled=false;
+  nb.textContent=current===order.length-1?'Lihat Hasil →':'LANJUTKAN →';
+  saveQuizState();
+}
+document.getElementById('next-btn').onclick=()=>{
+  if(quizEnded)return;
+  if(gameMode && gameLives<=0){
+    soundGameOver();
+    showResult('GAME OVER — Nyawa Habis');
+    return;
+  }
+  if(battleMode && battlePoints<=CONFIG.battleKoPoints){
+    showResult(`KO — Poin mencapai ${battlePoints} (batas ${CONFIG.battleKoPoints})`);
+    return;
+  }
+  current++;
+  if(current>=order.length){
+    if(battleMode){
+      syncBattleState(true);
+      showResult('SELESAI — Semua Soal Dijawab');
+    }else{
+      showResult();
+    }
+  }else{
+    saveQuizState();
+    renderQuestion();
+  }
+};
+function showResult(forceNote){
+  if(resultShown) return;
+  resultShown=true;
+  clearQuizState();
+  clearInterval(timerInterval);
+  if(battleStatusInterval){clearInterval(battleStatusInterval);battleStatusInterval=null;}
+  showScreen('result-screen');
+  const totalQ=order.length; const pct=totalQ?Math.round((score/totalQ)*100):0;
+  const selesaiTs=Date.now();
+  const completionInfo=buildCompletionTimeInfo(selesaiTs,quizStartedAt);
+  const completionHtml=completionInfo?`<br><b>🕒 ${escapeHtml(completionInfo)}</b>`:'';
+  const combinedNote=completionInfo?(forceNote?`${forceNote} | ${completionInfo}`:completionInfo):(forceNote||'');
+
+  if(battleMode){
+    syncBattleState(true);
+    const isKo=battlePoints<=CONFIG.battleKoPoints;
+    document.getElementById('result-title').textContent=isKo?'💀 KO (-300 Poin)!':'⚔️ Pertarungan Selesai!';
+    document.getElementById('final-score').textContent=`⭐ ${battlePoints}`;
+    const battleNote=`Poin Battle: ${battlePoints} (KO di ${CONFIG.battleKoPoints}) | Benar: ${score}/${totalQ}`;
+    const fullNote=combinedNote?`${combinedNote} (${battleNote})`:battleNote;
+    document.getElementById('final-detail').innerHTML=`Benar ${score} dari ${totalQ} soal (${pct}%)<br>⭐ Poin Akhir: <b>${battlePoints}</b> (Batas KO: <b>${CONFIG.battleKoPoints}</b>)${completionHtml}<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | Mode: Battle | Siswa: ${studentName} (${studentClass})</small>`;
+    fbMarkFinished(score,totalQ,fullNote,{points:battlePoints,alive:!isKo,shieldActive:false,shieldUntil:0,finishedAt:selesaiTs});
+    updateLiveRankUI();
+    forceNote=fullNote;
+  }else if(gameMode){
+    const isGameOver=gameLives<=0;
+    document.getElementById('result-title').textContent=isGameOver?'💀 Game Over!':'🏆 Stage Clear!';
+    document.getElementById('final-score').textContent=`⭐ ${gamePoints}`;
+    const gameNote=`Skor Game: ${gamePoints} Poin | Max Combo: x${gameMaxStreak} | Sisa Nyawa: ${Math.max(0,gameLives)}`;
+    const fullNote=combinedNote?`${combinedNote} (${gameNote})`:gameNote;
+    document.getElementById('final-detail').innerHTML=`Benar ${score} dari ${totalQ} soal (${pct}%)<br>🔥 Max Combo: <b>x${gameMaxStreak}</b> • ❤️ Sisa Nyawa: <b>${Math.max(0,gameLives)}</b>${completionHtml}<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | Mode: Game | Siswa: ${studentName} (${studentClass})</small>`;
+    fbMarkFinished(score,totalQ,fullNote,{points:gamePoints,lives:Math.max(0,gameLives),alive:!isGameOver,finishedAt:selesaiTs});
+    updateLiveRankUI();
+    forceNote=fullNote;
+  }else{
+    document.getElementById('result-title').textContent='🎉 Selesai!';
+    document.getElementById('final-score').textContent=`${score} / ${totalQ}`;
+    let msg='';
+    if(forceNote)msg=`🛑 ${forceNote} — Nilai dihitung apa adanya.`;
+    else if(pct>=90)msg='🌟 Luar biasa! Pemahaman kamu sangat bagus!';
+    else if(pct>=70)msg='👍 Bagus! Sedikit lagi sempurna.';
+    else if(pct>=50)msg='💪 Cukup baik. Terus berlatih!';
+    else msg='📚 Jangan menyerah. Ulangi dan pelajari lagi!';
+    document.getElementById('final-detail').innerHTML=`${pct}% benar<br>${msg}${completionHtml}<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | Mode: ${examMode?'Ujian':'Latihan'} | Siswa: ${studentName} (${studentClass})</small>`;
+    if(examMode){
+      fbMarkFinished(score,totalQ,combinedNote,{finishedAt:selesaiTs});
+      forceNote=combinedNote;
+    }
+    document.getElementById('result-standings-card').classList.add('hidden');
+  }
+  const list=document.getElementById('review-list');
+  list.innerHTML='<h3 style="margin-bottom:10px;color:#333;">Review Jawaban &amp; Penjelasan:</h3>';
+  let wrong=[];
+  userAnswers.forEach((ua,i)=>{
+    const q=QUESTIONS[ua.qIdx];
+    const d=document.createElement('div');
+    d.className='review-item '+(ua.isCorrect?'correct':'wrong');
+    const ya=ua.selected===-1?'<span class="no">(tidak dijawab / waktu habis)</span>':`<span class="${ua.isCorrect?'ok':'no'}">${LABELS[ua.selected]}. ${q.o[ua.selected]}</span>`;
+    if(!ua.isCorrect)wrong.push(i+1);
+    d.innerHTML=`<div class="review-q">${i+1}. ${q.q}</div><div class="review-a">Jawabanmu: ${ya} ${!ua.isCorrect?` | Benar: <span class="ok">${LABELS[ua.correct]}. ${q.o[ua.correct]}</span>`:''}</div>${q.p?`<div class="review-p">💡 ${q.p}</div>`:''}`;
+    list.appendChild(d);
+  });
+  saveToLeaderboard(score,totalQ);
+  sendReportToGoogleSheets(score,totalQ,pct,wrong.join(', '),forceNote);
+  if(!gameMode && !battleMode){ setTimeout(()=>{cleanupListeners();},2000); }
+}
+function sendReportToGoogleSheets(score,total,pct,wrongNumbers,forceNote){
+  const statusEl=document.getElementById('send-status'); const retryBtn=document.getElementById('retry-send-btn');
+  if(sendingReport)return;sendingReport=true; if(retryBtn)retryBtn.style.display='none';
+  if(!GOOGLE_SCRIPT_URL||GOOGLE_SCRIPT_URL.includes('URL_HASIL_DEPLOY')){statusEl.innerHTML="⚠️ URL Google Apps Script belum diatur.";statusEl.style.color="red";sendingReport=false;return;}
+  statusEl.textContent="⏳ Mengirim laporan ke Google Sheets dan Email...";statusEl.style.color="#667eea";
+  lastReportPayload={score,total,pct,wrong:wrongNumbers||"Tidak ada",note:forceNote||""};
+  const now=new Date(); const modeLabel=battleMode?"Battle":(gameMode?"Game":(examMode?"Ujian":"Latihan"));
+  const payload={sesi:CURRENT_SESSION,ujianId:CURRENT_EXAM.id,ujianNama:CURRENT_EXAM.nama,attemptId:'ATT-'+now.getTime()+'-'+Math.random().toString(36).substring(2,6),tanggal:now.toLocaleDateString('id-ID'),waktu:now.toLocaleTimeString('id-ID'),nama:studentName,kelas:studentClass,kategori:"BUKU IRODORI PINK, KUNING, ORANYE",mode:modeLabel,skor:score,total,persentase:pct,detailSalah:wrongNumbers||"Tidak ada",catatan:forceNote||""};
+  const body=new URLSearchParams();body.append('data',JSON.stringify(payload));
+  fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
+    .then(async res=>{const t=await res.text();if(!res.ok)throw new Error(`HTTP ${res.status}: ${t}`);let j=null;try{j=JSON.parse(t);}catch(e){j={raw:t};}return j;})
+    .then(j=>{sendingReport=false;if(j&&j.ok===true){statusEl.innerHTML=`✅ Laporan berhasil dikirim!<br><small>${j.email?`Email: ${j.email}`:''} ${forceNote?`• ${forceNote}`:''}</small>`;statusEl.style.color="#28a745";}else if(j&&j.ok===false){throw new Error(j.error||'Server menolak');}else{throw new Error('Response tidak dikenali');}})
+    .catch(e=>{sendingReport=false;statusEl.innerHTML=`❌ Gagal kirim laporan: ${e.message}<br><small>Klik tombol di bawah untuk mencoba lagi.</small>`;statusEl.style.color="red";if(retryBtn)retryBtn.style.display='inline-block';});
+}
+function getLeaderboard(){try{return JSON.parse(localStorage.getItem(CONFIG.leaderboardKey))||[];}catch(e){return[];}}
+function saveToLeaderboard(sc,total){
+  const modeLabel=battleMode?'Battle':(gameMode?'Game':(examMode?'Ujian':'Latihan'));
+  const pts=(battleMode||gameMode)?(battleMode?battlePoints:gamePoints):null;
+  const e={name:studentName||'Siswa',score:sc,total,points:pts,pct:total?Math.round((sc/total)*100):0,mode:modeLabel,date:new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})};
+  const lb=getLeaderboard();lb.push(e); lb.sort((a,b)=>(b.points||0)-(a.points||0)||b.pct-a.pct||b.score-a.score);
+  localStorage.setItem(CONFIG.leaderboardKey,JSON.stringify(lb.slice(0,CONFIG.maxLeaderboard)));
+}
+function renderLeaderboard(){
+  const lb=getLeaderboard(); const c=document.getElementById('lb-content');
+  if(!lb.length){c.innerHTML='<p class="lb-empty">Belum ada skor tersimpan.</p>';return;}
+  let h='<table class="lb-table"><thead><tr><th>#</th><th>Nama</th><th>Hasil</th><th>Mode</th><th>Tanggal</th></tr></thead><tbody>';
+  lb.forEach((e,i)=>{ const m=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1); const res=(e.mode==='Game'||e.mode==='Battle')&&e.points!=null?`⭐ ${e.points} (${e.score}/${e.total})`:`${e.score}/${e.total} (${e.pct}%)`; h+=`<tr><td>${m}</td><td>${escapeHtml(e.name||'-')}</td><td>${res}</td><td>${e.mode}</td><td>${e.date}</td></tr>`; });
+  h+='</tbody></table>';c.innerHTML=h;
+}
+
+document.getElementById('copy-session-btn').addEventListener('click',copySessionLink);
+document.getElementById('start-normal-btn').onclick=startLatihan;
+document.getElementById('start-game-btn').onclick=()=>enterTeacherControlledLobby('game');
+document.getElementById('start-battle-btn').onclick=()=>enterTeacherControlledLobby('battle');
+document.getElementById('start-exam-btn').onclick=()=>enterTeacherControlledLobby('exam');
+document.getElementById('activate-shield-btn').onclick=activateShieldMode;
+document.getElementById('waiting-back-btn').onclick=async()=>{if(!confirm('Kembali ke Menu? Kamu akan dihapus dari daftar siswa di ruang tunggu.'))return;cleanupListeners();clearQuizState();try{await fbRemoveStudent(myStudentId);}catch(e){}myStudentId=null;showScreen('menu-screen');};
+document.getElementById('restart-btn').onclick=()=>{cleanupListeners();clearQuizState();resultShown=false;quizEnded=false;wasKicked=false;if(battleMode)enterTeacherControlledLobby('battle');else if(gameMode)enterTeacherControlledLobby('game');else startLatihan();};
+document.getElementById('back-menu-btn').onclick=()=>{cleanupListeners();clearQuizState();showScreen('menu-screen');};
+document.getElementById('show-lb-btn').onclick=()=>{renderLeaderboard();showScreen('lb-screen');};
+document.getElementById('lb-back-btn').onclick=()=>showScreen('menu-screen');
+document.getElementById('clear-lb-btn').onclick=()=>{if(confirm('Hapus semua skor di leaderboard?')){localStorage.removeItem(CONFIG.leaderboardKey);renderLeaderboard();}};
+document.getElementById('retry-send-btn').onclick=()=>{if(lastReportPayload&&!sendingReport)sendReportToGoogleSheets(lastReportPayload.score,lastReportPayload.total,lastReportPayload.pct,lastReportPayload.wrong,lastReportPayload.note);};
+
+function updateMenuInfo(){document.getElementById('menu-subtitle').textContent=`${QUESTIONS.length} Soal • BUKU IRODORI PINK, KUNING, ORANYE`;document.getElementById('timer-badge').textContent=`⏱️ Min ${CONFIG.minTimePerQuestion}s (adaptif)`;}
+function init(){
+  updateMenuInfo();
+  updateSessionUI();
+  isTeacher=detectRole();
+  if(isTeacher){
+    initTeacherPanel();
+  }else if(!tryRestoreQuizState()){
+    showScreen('menu-screen');
+  }
+}
+init();
+</script>
+</body>
+</html>
